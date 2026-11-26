@@ -1,0 +1,13 @@
+scenario,method,model,k,params,cv_rmse,MAE,RMSE,R2,MAPE,MASE
+vcpu_usage_percent_24h,pearson,LightGBM,263,"{""learning_rate"": 0.1, ""num_leaves"": 31}",7.7148,4.3704,6.2984,0.6497,8.5932,0.7636
+vcpu_usage_percent_24h,mutual_info,LightGBM,263,"{""learning_rate"": 0.03, ""num_leaves"": 31}",7.598,4.3803,6.2764,0.6522,8.6101,0.7653
+memory_usage_percent_24h,pearson,Lasso,25,"{""alpha"": 0.03}",3.7695,1.3962,1.8926,0.6027,1.9898,1.152
+memory_usage_percent_24h,mutual_info,Lasso,100,"{""alpha"": 0.01}",4.7598,1.2067,1.7672,0.6536,1.7247,0.9957
+disk_usage_percent_24h,pearson,Lasso,263,"{""alpha"": 0.03}",1.5726,0.2001,0.2653,0.9728,0.3044,0.6289
+disk_usage_percent_24h,mutual_info,Lasso,263,"{""alpha"": 0.03}",1.5875,0.2001,0.2653,0.9728,0.3044,0.629
+vcpu_usage_percent_72h,pearson,LightGBM,263,"{""learning_rate"": 0.03, ""num_leaves"": 31}",8.8369,5.1793,6.7422,0.5996,10.688,0.5539
+vcpu_usage_percent_72h,mutual_info,LightGBM,263,"{""learning_rate"": 0.03, ""num_leaves"": 31}",8.6414,5.2329,6.7409,0.5998,10.8055,0.5596
+memory_usage_percent_72h,pearson,Lasso,263,"{""alpha"": 1.0}",6.2243,1.9629,2.605,0.2412,2.7303,0.8931
+memory_usage_percent_72h,mutual_info,Lasso,25,"{""alpha"": 1.0}",5.6779,1.9929,2.6478,0.2161,2.7727,0.9068
+disk_usage_percent_72h,pearson,Lasso,50,"{""alpha"": 0.03}",3.0624,0.3315,0.4071,0.9335,0.5043,0.5239
+disk_usage_percent_72h,mutual_info,Lasso,50,"{""alpha"": 0.1}",3.0832,0.2698,0.3315,0.9559,0.4123,0.4264

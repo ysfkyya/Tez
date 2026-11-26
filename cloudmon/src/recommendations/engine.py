@@ -137,9 +137,14 @@ def _capacity_recommendations(feature_df, cap_results, shap_cap, ts_now):
         time_str    = f"~{months:.1f} ay / ~{int(days)} gün" if months else f"~{int(days)} gün"
         detail = (
             f"Mevcut {rule['label']}: {cur:.1f}{rule['unit']} (eşik: {thr}{rule['unit']}). "
-            f"30 günlük medyan artış: +{daily_trend:.3f}{rule['unit']}/gün. "
+            f"Trend ({info.get('method', 'Theil-Sen')}, {info.get('window_start')} sonrası): "
+            f"{daily_trend:+.3f}{rule['unit']}/gün. "
             f"Tahmini eşik tarihi: {est} ({time_str})."
         )
+        ci = info.get("ci_days")
+        if ci:
+            hi = f"{ci[1]:.0f}" if ci[1] is not None else "∞"
+            detail += f" %{int(info.get('ci_level', 0.9) * 100)} güven aralığı: {ci[0]:.0f}–{hi} gün."
         if top_feat:
             detail += f" En etkili SHAP özelliği: '{top_feat}'."
 

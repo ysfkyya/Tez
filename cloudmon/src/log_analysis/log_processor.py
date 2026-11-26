@@ -236,6 +236,32 @@ def stage3_anomaly_detection(df: pd.DataFrame) -> dict:
 
 # ── Aşama 4: Ön-Arıza Örüntü Çıkarımı ───────────────────────────────────────
 
+def detect_incidents(log_df: pd.DataFrame, k_sigma: float = 2.0, merge_gap_h: int = 12) -> list:
+    """
+    Denetimsiz olay tespiti: toplam hata sayısının ortalama + k·σ eşiğini aştığı
+    saatler bulunur, aralarında en fazla `merge_gap_h` saat olanlar tek olayda
+    birleştirilir. Geçmişe dönük (offline) örüntü çıkarımı içindir.
+
+    Döndürür: [(başlangıç, bitiş), ...]
+    """
+    ts  = pd.DatetimeIndex(log_df["timestamp"])
+    err = log_df.set_index(ts)["total_errors"].fillna(0)
+    thr = float(err.mean() + k_sigma * err.std())
+    spike_times = err.index[err > thr]
+    out = []
+    if len(spike_times):
+        gap = pd.Timedelta(hours=merge_gap_h)
+        g0 = g1 = spike_times[0]
+        for t in spike_times[1:]:
+            if t - g1 <= gap:
+                g1 = t
+            else:
+                out.append((g0, g1))
+                g0 = g1 = t
+        out.append((g0, g1))
+    return out
+
+
 def stage4_prefailure_patterns(log_df: pd.DataFrame) -> list:
     """
     Geçmiş incident'lerin öncesindeki log imzalarını analiz eder.
@@ -261,33 +287,9 @@ def stage4_prefailure_patterns(log_df: pd.DataFrame) -> list:
 
     patterns = {}  # log_type → {lead_times, increases, count}
 
-    # Yüksek yük dönemlerini veriden otomatik tespit et (total_errors yüksek olan saatler)
     if "total_errors" not in df2.columns:
         return []
-
-    err_series  = df2["total_errors"].fillna(0)
-    err_mean    = float(err_series.mean())
-    err_std     = float(err_series.std())
-    spike_thr   = err_mean + 2.0 * err_std
-
-    # Spike dönemlerini bul
-    spike_mask  = err_series > spike_thr
-    spike_times = df2.index[spike_mask]
-
-    # Ardışık spike'ları gruplama
-    incidents_auto = []
-    if len(spike_times) > 0:
-        gap = pd.Timedelta(hours=12)
-        group_start = spike_times[0]
-        group_end   = spike_times[0]
-        for t in spike_times[1:]:
-            if t - group_end <= gap:
-                group_end = t
-            else:
-                incidents_auto.append((group_start, group_end))
-                group_start = t
-                group_end   = t
-        incidents_auto.append((group_start, group_end))
+    incidents_auto = detect_incidents(log_df)
 
     buildup_hours = 72
     n_incidents   = max(len(incidents_auto), 1)
@@ -297,10 +299,11 @@ def stage4_prefailure_patterns(log_df: pd.DataFrame) -> list:
         if buildup_start < df2.index[0]:
             continue
 
-        buildup_window = df2.loc[buildup_start:inc_start]
+        # Olay saatinin kendisi birikim penceresine dahil edilmez (yalnızca öncesi)
+        buildup_window = df2.loc[buildup_start:inc_start - pd.Timedelta(hours=1)]
         ref_end        = buildup_start
         ref_start      = ref_end - pd.Timedelta(hours=buildup_hours)
-        ref_window     = df2.loc[ref_start:ref_end]
+        ref_window     = df2.loc[ref_start:ref_end - pd.Timedelta(hours=1)]
 
         if len(buildup_window) < 6 or len(ref_window) < 6:
             continue

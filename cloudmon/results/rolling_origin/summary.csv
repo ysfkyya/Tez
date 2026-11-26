@@ -1,0 +1,7 @@
+scenario,R2_mean,R2_std,RMSE_mean,RMSE_std,naive_RMSE_mean,wins_vs_naive
+disk_usage_percent_24h,0.7493,0.0797,0.2582,0.0323,0.1876,0
+disk_usage_percent_72h,0.5209,0.221,0.3467,0.079,0.2803,1
+memory_usage_percent_24h,0.4253,0.1207,1.8668,0.1304,1.9697,3
+memory_usage_percent_72h,-0.0943,0.1691,2.5804,0.2413,2.6523,2
+vcpu_usage_percent_24h,0.5425,0.1365,6.9834,0.9886,9.5185,3
+vcpu_usage_percent_72h,0.4813,0.0972,7.522,0.831,12.7865,3

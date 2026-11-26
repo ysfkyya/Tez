@@ -1,0 +1,13 @@
+scenario,space,n_candidates,model,k,params,n_log_selected,cv_rmse,MAE,RMSE,R2,MAPE,MASE,DM_hibrit_vs_temel,p,ozdes_tahmin
+vcpu_usage_percent_24h,temel,157,LightGBM,157,"{""learning_rate"": 0.1, ""num_leaves"": 31}",0,7.7388,4.4911,6.4309,0.6349,8.8299,0.7847,,,
+vcpu_usage_percent_24h,hibrit,263,LightGBM,263,"{""learning_rate"": 0.1, ""num_leaves"": 31}",106,7.7148,4.3704,6.2984,0.6497,8.5932,0.7636,-1.07,0.2845342000338059,False
+memory_usage_percent_24h,temel,157,Lasso,157,"{""alpha"": 1.0}",0,4.8858,1.4748,2.1078,0.5072,2.0559,1.2169,,,
+memory_usage_percent_24h,hibrit,263,Lasso,25,"{""alpha"": 0.03}",4,3.7695,1.3962,1.8926,0.6027,1.9898,1.152,-1.717,0.08618434085772045,False
+disk_usage_percent_24h,temel,157,Lasso,157,"{""alpha"": 0.03}",0,1.5825,0.1617,0.2029,0.9841,0.2458,0.5081,,,
+disk_usage_percent_24h,hibrit,263,Lasso,263,"{""alpha"": 0.03}",106,1.5726,0.2001,0.2653,0.9728,0.3044,0.6289,2.663,0.007806287073936109,False
+vcpu_usage_percent_72h,temel,157,LightGBM,157,"{""learning_rate"": 0.03, ""num_leaves"": 31}",0,8.6512,5.4895,7.2,0.5434,11.3638,0.587,,,
+vcpu_usage_percent_72h,hibrit,263,LightGBM,263,"{""learning_rate"": 0.03, ""num_leaves"": 31}",106,8.8369,5.1793,6.7422,0.5996,10.688,0.5539,-1.784,0.07455245102321727,False
+memory_usage_percent_72h,temel,157,Lasso,25,"{""alpha"": 1.0}",0,6.0137,1.9928,2.6477,0.2162,2.7725,0.9067,,,
+memory_usage_percent_72h,hibrit,263,Lasso,263,"{""alpha"": 1.0}",106,6.2243,1.9629,2.605,0.2412,2.7303,0.8931,-9.072,2.60475750726393e-19,False
+disk_usage_percent_72h,temel,157,Lasso,157,"{""alpha"": 0.1}",0,3.0931,0.271,0.3318,0.9558,0.4139,0.4282,,,
+disk_usage_percent_72h,hibrit,263,Lasso,50,"{""alpha"": 0.03}",5,3.0624,0.3315,0.4071,0.9335,0.5043,0.5239,2.103,0.03559894757135207,False

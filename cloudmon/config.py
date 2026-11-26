@@ -23,7 +23,7 @@ OPENAI_API_KEY    = os.environ.get("OPENAI_API_KEY",    "")
 
 # ── Zaman aralığı ─────────────────────────────────────────────────────────────
 START_DATE     = "2025-01-01"
-END_DATE       = "2026-07-01"   # 18 ay → ~13 140 saatlik nokta
+END_DATE       = "2026-07-01"   # 18 ay → 13 104 saatlik nokta (son nokta 2026-06-30 23:00)
 FREQ           = "h"
 TRAIN_END_DATE = "2026-04-01"   # Eğitim: Oca 2025–Mar 2026 (15 ay), Test: Nis–Haz 2026 (3 ay)
 
@@ -44,6 +44,4 @@ CAPACITY_TARGETS  = [
     "disk_usage_percent",
 ]
 
-# ── Sağlık riski sınıflandırması ──────────────────────────────────────────────
-RISK_HORIZON = 4   # sonraki N saatte herhangi bir eşik aşılacak mı? (binary hedef)
 

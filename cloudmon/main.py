@@ -5,7 +5,8 @@ Pipeline adımları:
   1. Veri yükleme        : data/raw/ dizininden CSV okuma
   2. Log işleme hattı    : 4 aşamalı log analizi (ayrıştırma → agregasyon → anomali → örüntü)
   3. Özellik müh.        : rolling, lag, delta, zaman ve log özellikleri
-  4. Kapasite tahmini    : 7 model × 3 kaynak × 2 ufuk (24h/72h) = 42 regresyon modeli
+  4. Kapasite tahmini    : 6 model × 3 kaynak × 2 ufuk; özellik sayısı ve hiperparametreler
+                           zaman serisi CV ile seçilir, test kümesi yalnızca raporlamada kullanılır
   5. SHAP analizi        : Açıklanabilirlik ve özellik önem sıralaması
   6. LLM Önerileri       : Metrik + log analizi çıkarımları LLM'e beslenerek proaktif öneriler
 """
@@ -24,6 +25,13 @@ sys.path.insert(0, BASE)
 
 from config import DATA_DIR, RAW_DIR, RESULTS_DIR
 
+import shutil
+
+# Her çalıştırma sonuçları sıfırdan üretir; önceki çalıştırmalardan kalan
+# (artık üretilmeyen) bayat dosyaların tezde kullanılmasını önler.
+for d in [os.path.join(RESULTS_DIR, "figures"), os.path.join(RESULTS_DIR, "reports")]:
+    if os.path.isdir(d):
+        shutil.rmtree(d)
 for d in [
     os.path.join(DATA_DIR, "processed", "models"),
     os.path.join(RESULTS_DIR, "figures"),
@@ -33,6 +41,7 @@ for d in [
 
 
 from src.log_analysis.log_processor        import run_log_pipeline, plot_log_pipeline_results
+from src.visualization.data_overview       import plot_metrics_overview, plot_log_analysis
 from src.preprocessing.feature_engineering import build_feature_matrix, prepare_capacity_dataset
 from src.models.capacity_predictor         import train_capacity_models
 from src.explainability.shap_explainer     import explain_capacity
@@ -64,7 +73,7 @@ def main() -> None:
 
     metrics_path  = os.path.join(RAW_DIR, "metrics.csv")
     log_path      = os.path.join(RAW_DIR, "log_features.csv")
-    raw_logs_path = os.path.join(RAW_DIR, "raw_logs.csv")
+    raw_logs_path = os.path.join(RAW_DIR, "raw_logs.csv.gz")
 
     for p in [metrics_path, log_path, raw_logs_path]:
         if not os.path.exists(p):
@@ -80,6 +89,12 @@ def main() -> None:
           f"({metrics_df['timestamp'].min().date()} → {metrics_df['timestamp'].max().date()})")
     print(f"  Log özellik seti    : {len(log_df):,} satır")
     print(f"  Ham log kayıtları   : {len(raw_logs):,} satır")
+
+    inc_path  = os.path.join(RAW_DIR, "incidents.csv")
+    incidents = pd.read_csv(inc_path) if os.path.exists(inc_path) else None
+    plot_metrics_overview(metrics_df, incidents)
+    plot_log_analysis(log_df)
+    print("  Genel görünüm grafikleri → metrics_overview.png, log_analysis.png")
     print(f"  [{_elapsed(t0)}]")
 
     # ── Adım 2: Log İşleme Hattı ────────────────────────────────────────────
@@ -208,19 +223,19 @@ def _print_summary(cap_res, recs, log_insights, t_total):
         "disk_usage_percent":   "Disk  ",
     }
 
-    n_models = len(cap_res) * 7
-    print(f"\n  Kapasite Tahmin Sonuçları (En İyi Model — RMSE Bazlı)  [{n_models} model eğitildi]:")
+    print("\n  Kapasite Tahmin Sonuçları (model seçimi: eğitim kümesinde zaman serisi CV RMSE):")
     for h in FORECAST_HORIZONS:
         print(f"\n    Ufuk: {h} saat")
         for col in CAPACITY_TARGETS:
-            key    = f"{col}_{h}h"
+            key = f"{col}_{h}h"
             if key not in cap_res:
                 continue
-            models = cap_res[key]["models"]
-            best_m = min(models.items(), key=lambda x: x[1]["RMSE"])[0]
-            m      = models[best_m]
-            print(f"    {_RES_LABELS.get(col, col):8s} | {best_m:20s} | "
-                  f"MAE={m['MAE']:.2f}  RMSE={m['RMSE']:.2f}  R²={m['R2']:.4f}")
+            val = cap_res[key]
+            sel = val["selected_model"]
+            m, nv = val["models"][sel], val["baselines"]["Naif"]
+            print(f"    {_RES_LABELS.get(col, col):8s} | {sel:18s} k={m['k']:<3} | "
+                  f"R²={m['R2']:.4f}  RMSE={m['RMSE']:.2f}  MASE={m['MASE']:.3f} | "
+                  f"Naif R²={nv['R2']:.4f} | DM p={val['dm_vs_naive']['p']:.3g}")
 
     print("\n  Log Pipeline Özeti:")
     print(f"    Anomali (24s)       : {len(log_insights.get('anomalies_last_24h', []))}")

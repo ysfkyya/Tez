@@ -1,0 +1,13 @@
+{
+  "n_true_incidents": 71,
+  "n_detected_events": 32,
+  "tolerance_h": 6,
+  "detection_precision": 0.969,
+  "detection_recall": 0.394,
+  "detection_f1": 0.561,
+  "median_detection_delay_h": 0.03333333333333333,
+  "early_warning_hit_rate": 0.549,
+  "early_warning_median_lead_h": 59.65,
+  "early_warning_false_alarm_rate": 0.687,
+  "n_negative_windows": 300
+}

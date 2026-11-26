@@ -39,6 +39,17 @@ _METRIC_COLS = [
     "vm_count",
 ]
 
+# Ham kapasite sütunları model girdisi olarak KULLANILMAZ:
+#   *_used  : hedef yüzdenin mutlak birimdeki birebir kopyasıdır (used/total = %).
+#   *_total : kurulu kapasitedir; genişletmelerle eğitimde görülmemiş seviyelere
+#             sıçrar ve modellerin eğitimde görülmemiş değerlere ekstrapolasyonla bozulmasına
+#             yol açar. Kapasite değişimi zaten yüzde serilerine yansımaktadır.
+_CAPACITY_RAW_COLS = [
+    "vcpu_used", "vcpu_total",
+    "memory_used_gb", "memory_total_gb",
+    "disk_used_tb", "disk_total_tb",
+]
+
 _LOG_COUNT_COLS = [
     "total_errors",
     "critical_count",
@@ -153,26 +164,39 @@ def prepare_capacity_dataset(feature_df: pd.DataFrame) -> dict:
         for col in CAPACITY_TARGETS:
             df[f"{col}_future_{h}h"] = df[col].shift(-h)
 
-    df = df.dropna()
-
     target_cols  = [f"{c}_future_{h}h" for c in CAPACITY_TARGETS for h in FORECAST_HORIZONS]
-    feature_cols = [c for c in df.columns if c not in CAPACITY_TARGETS and c not in target_cols]
+    excluded     = set(CAPACITY_TARGETS) | set(target_cols) | set(_CAPACITY_RAW_COLS)
+    feature_cols = [c for c in df.columns if c not in excluded]
 
-    train_mask = df.index < pd.Timestamp(TRAIN_END_DATE)
-    test_mask  = ~train_mask
+    # Özellikleri eksik olan ilk satırlar (168 saatlik gecikme penceresi) atılır.
+    df = df.dropna(subset=feature_cols)
+    split = pd.Timestamp(TRAIN_END_DATE)
 
     datasets = {}
     for h in FORECAST_HORIZONS:
+        # Arındırma (purging): hedefi t+h anında ölçülen bir eğitim satırı, t+h
+        # test dönemine düşüyorsa eğitimden çıkarılır; aksi halde test dönemine
+        # ait değerler eğitim etiketlerine sızar (López de Prado, 2018).
+        target_time = df.index + pd.Timedelta(hours=h)
+        train_mask  = target_time < split
+        test_mask   = df.index >= split
         for col in CAPACITY_TARGETS:
-            tgt = f"{col}_future_{h}h"
-            key = f"{col}_{h}h"
+            tgt  = f"{col}_future_{h}h"
+            ok   = df[tgt].notna()
+            tr, te = train_mask & ok, test_mask & ok
+            key  = f"{col}_{h}h"
             datasets[key] = {
-                "X_train":         df.loc[train_mask, feature_cols].values,
-                "y_train":         df.loc[train_mask, tgt].values,
-                "X_test":          df.loc[test_mask,  feature_cols].values,
-                "y_test":          df.loc[test_mask,  tgt].values,
-                "feature_names":   feature_cols,
-                "timestamps_test": df.index[test_mask],
+                "X_train":          df.loc[tr, feature_cols].values,
+                "y_train":          df.loc[tr, tgt].values,
+                "X_test":           df.loc[te, feature_cols].values,
+                "y_test":           df.loc[te, tgt].values,
+                "feature_names":    feature_cols,
+                "timestamps_train": df.index[tr],
+                "timestamps_test":  df.index[te],
+                # Naif kıyaslar için: tahmin anındaki ve bir hafta önceki gerçek değer
+                "y_now_train":      df.loc[tr, col].values,
+                "y_now_test":       df.loc[te, col].values,
+                "y_snaive_test":    df[col].shift(168 - h).loc[te].values,
             }
     # Eski tuple-key formatını da destekle (capacity_predictor uyumu için)
     for h in FORECAST_HORIZONS:

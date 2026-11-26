@@ -29,3 +29,7 @@ kou-fbe-latex-tez/*.lot
 kou-fbe-latex-tez/*.out
 kou-fbe-latex-tez/*.run.xml
 kou-fbe-latex-tez/*.toc
+
+# Ham veri teslim klasörü (cloudmon/data/raw ve data_generation/safir ile birebir aynı)
+safir-data/
+cloudmon/results/run_logs/*.done

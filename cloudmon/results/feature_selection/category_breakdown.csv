@@ -1,0 +1,13 @@
+scenario,method,k,metrik,log,zaman
+vcpu_usage_percent_24h,pearson,263,150,106,7
+vcpu_usage_percent_24h,mutual_info,263,150,106,7
+memory_usage_percent_24h,pearson,25,21,4,0
+memory_usage_percent_24h,mutual_info,100,65,33,2
+disk_usage_percent_24h,pearson,263,150,106,7
+disk_usage_percent_24h,mutual_info,263,150,106,7
+vcpu_usage_percent_72h,pearson,263,150,106,7
+vcpu_usage_percent_72h,mutual_info,263,150,106,7
+memory_usage_percent_72h,pearson,263,150,106,7
+memory_usage_percent_72h,mutual_info,25,24,0,1
+disk_usage_percent_72h,pearson,50,45,5,0
+disk_usage_percent_72h,mutual_info,50,38,9,3

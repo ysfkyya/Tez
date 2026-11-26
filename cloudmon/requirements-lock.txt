@@ -1,0 +1,18 @@
+# Tezdeki sonuçların üretildiği tam sürümler (Python 3.10.12). Kurulum: pip install -r requirements-lock.txt
+anthropic==2.12.0
+catboost==1.2.10
+Jinja2==3.1.6
+joblib==1.6.0
+lightgbm==4.7.0
+matplotlib==3.10.9
+numpy==2.2.6
+openai==3.57.0
+pandas==2.3.3
+pillow==12.3.0
+scikit-learn==1.7.2
+scipy==1.15.3
+seaborn==0.13.2
+shap==0.49.1
+statsmodels==0.15.0
+streamlit==1.65.0
+xgboost==3.2.0

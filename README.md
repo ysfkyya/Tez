@@ -9,28 +9,33 @@
 ## Repo Yapısı
 
 ```
-cloudmon/          → Tez uygulaması (OpenStack proaktif izleme sistemi)
+cloudmon/          → Tez uygulaması (Bulut İzleme ve Öneri Sistemi)
 kou-fbe-latex-tez/ → LaTeX tez dosyaları (KOU FBE formatı)
 referanslar/       → Literatür notları
 ```
 
-## CloudMon
+## Bulut İzleme ve Öneri Sistemi (`cloudmon/`)
 
-OpenStack bulut platformu için proaktif sağlık ve kapasite izleme sistemi.
+OpenStack tabanlı özel bulutlar için metrik + log tabanlı kapasite tahmini ve öneri hattı.
+Kullanılan veri **sentetiktir** (bkz. `cloudmon/data_generation/README.md`).
 
 **Özellikler:**
-- 4 aşamalı log analiz pipeline (parse → aggregation → anomali → ön-arıza örüntüsü)
-- 42 ML modeli ile kaynak kullanım tahmini (vCPU, Bellek, Disk; 24s/72s ufuk)
-- SHAP ile model yorumlanabilirliği
-- LLM destekli operasyonel öneri motoru (Claude + GPT-4o)
+- 4 aşamalı log analiz hattı (ayrıştırma → agregasyon → anomali → ön-arıza örüntüsü)
+- vCPU / bellek / disk için 24 ve 72 saatlik tahmin: 6 model, zaman serisi CV ile model,
+  özellik sayısı ve hiperparametre seçimi; naif kıyaslar, MASE ve Diebold–Mariano testi
+- Theil–Sen + bootstrap güven aralığıyla eşiğe kalan süre
+- SHAP ile açıklanabilirlik; kural tabanlı öneri motoru + isteğe bağlı LLM (Claude, GPT-4o)
+- Deneyler: filtre karşılaştırması, ablasyon, rolling-origin, log hattı doğrulaması
 
-**Çalıştırmak için:**
+**Çalıştırmak için (kök dizinden):**
 
 ```bash
-cd cloudmon
-pip install -r requirements.txt
-python main.py
+make setup         # venv + sabitlenmiş bağımlılıklar
+make all-results   # pipeline + deneyler
+make dashboard
 ```
+
+Ayrıntılar: [`cloudmon/README.md`](cloudmon/README.md)
 
 ## Tez
 

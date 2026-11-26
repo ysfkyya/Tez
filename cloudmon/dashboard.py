@@ -49,7 +49,7 @@ def load_json(name: str):
 
 def show_image(path: str, caption: str = ""):
     if os.path.exists(path):
-        st.image(Image.open(path), caption=caption, use_container_width=True)
+        st.image(Image.open(path), caption=caption, width='stretch')
     else:
         st.warning(f"Grafik bulunamadı: {os.path.basename(path)}")
 
@@ -112,14 +112,13 @@ with st.sidebar:
         "📖  Proje Hakkında",
         "📊  Veri Genel Görünüm",
         "📈  Kapasite Tahmini",
-        "🩺  Sağlık Sınıflandırması",
         "🔍  SHAP Açıklanabilirlik",
         "💡  Operasyonel Öneriler",
         "🤖  LLM Öneri Karşılaştırması",
     ], label_visibility="collapsed")
 
     st.divider()
-    if st.button("🔄  Pipeline'ı Yeniden Çalıştır", use_container_width=True):
+    if st.button("🔄  Pipeline'ı Yeniden Çalıştır", width='stretch'):
         with st.spinner("Pipeline çalışıyor…"):
             r = subprocess.run(
                 [sys.executable, os.path.join(BASE, "main.py")],
@@ -235,7 +234,7 @@ if page.startswith("📖"):
                     "🎯 Motivasyon ve Problem Tanımı", "🏗️ Sistem Mimarisi",
                     "🔄 Pipeline Akışı", "📥 Veri Katmanı",
                     "⚙️ Özellik Mühendisliği", "📈 Kapasite Tahmini",
-                    "🩺 Sağlık Riski Sınıflandırması", "🔍 SHAP Açıklanabilirlik",
+                    "🔍 SHAP Açıklanabilirlik",
                     "💡 Öneri Motoru", "🤖 LLM Entegrasyonu",
                     "📊 Model Performans Sonuçları", "🗂️ Proje Yapısı",
                     "🚀 Kurulum ve Çalıştırma", "📚 Literatür Taraması",
@@ -250,7 +249,7 @@ if page.startswith("📖"):
                 st.download_button(
                     "📥 README.md İndir", data=f_dl,
                     file_name="CloudMon_README.md", mime="text/markdown",
-                    use_container_width=True,
+                    width='stretch',
                 )
         else:
             st.error("README.md dosyası bulunamadı.")
@@ -465,9 +464,9 @@ if page.startswith("📖"):
                         "meta":  "Alam et al. · IEEE CLOUD 2017",
                         "body":  "Prometheus + OpenStack entegrasyonunun sistematik analizi. "
                                  "Compute, network ve storage kaynaklarının izleme mimarisi.",
-                        "rel":   "CloudMon veri kaynağı olarak aynı Prometheus + OpenSearch "
-                                 "mimarisini benimser. Bu çalışma gerçek entegrasyon için "
-                                 "referans mimari sağlar.",
+                        "rel":   "Sentetik verinin şeması bu izleme mimarisinin (Prometheus + "
+                                 "OpenSearch) üreteceği çıktılara göre tasarlanmıştır; gerçek "
+                                 "entegrasyon için referans mimari sağlar.",
                     },
                     {
                         "title": "Detecting and Localizing End-to-End Performance Degradation for Cellular Networks",
@@ -521,9 +520,9 @@ if page.startswith("📖"):
             {"Boyut": "Açıklanabilirlik",     "Geleneksel Yaklaşım": "Opsiyonel, sonradan eklenen",          "CloudMon": "Zorunlu; SHAP çıktısı aksiyona dönüştürülmüş"},
             {"Boyut": "Alan bilgisi",         "Geleneksel Yaklaşım": "Domain-agnostic tasarım",              "CloudMon": "Staj takvimi + donanım alımları entegre"},
             {"Boyut": "LLM kullanımı",        "Geleneksel Yaklaşım": "Yok veya tek model",                  "CloudMon": "İki model (Claude + GPT-4o) karşılaştırmalı"},
-            {"Boyut": "Veri kaynağı",          "Geleneksel Yaklaşım": "Kara kutu veya gizli veri",            "CloudMon": "Prometheus + OpenSearch entegrasyonu, data/raw/ üzerinden"},
+            {"Boyut": "Veri kaynağı",          "Geleneksel Yaklaşım": "Kara kutu veya gizli veri",            "CloudMon": "Belgelenmiş, tekrarlanabilir sentetik veri (data_generation/)"},
             {"Boyut": "Hedef çıktı",          "Geleneksel Yaklaşım": "Anomali etiketi veya tahmin değeri",  "CloudMon": "Önceliklendirilmiş aksiyon listesi"},
-            {"Boyut": "Tahmin ufku",          "Geleneksel Yaklaşım": "Tek ufuk (genellikle kısa vadeli)",   "CloudMon": "24h / 72h / 168h çoklu ufuk"},
+            {"Boyut": "Tahmin ufku",          "Geleneksel Yaklaşım": "Tek ufuk (genellikle kısa vadeli)",   "CloudMon": "24h / 72h çoklu ufuk"},
         ])
         st.dataframe(pos_df, width="stretch", hide_index=True)
 
@@ -538,7 +537,7 @@ if page.startswith("📖"):
                 anomali tespiti <i>veya</i> kapasite tahmini <i>veya</i> açıklanabilirlik.
                 CloudMon bu altı katmanı tek bir çalıştırılabilir pipeline'da birleştirir:<br><br>
                 <code>Veri Üretimi → Özellik Mühendisliği → Kapasite Tahmini →
-                Sağlık Sınıflandırması → SHAP → Öneri Motoru → LLM</code><br><br>
+                Log Analizi → SHAP → Öneri Motoru → LLM</code><br><br>
                 Her katmanın çıktısı bir sonraki katmanın girdisini besler. Modüler yapı
                 sayesinde gerçek sisteme entegrasyonda yalnızca veri üretim katmanı değiştirilir.""",
             },
@@ -595,7 +594,7 @@ if page.startswith("📖"):
                 "body": """CloudMon'un veri katmanı ile analiz katmanı birbirinden tamamen bağımsızdır.
                 data/raw/ dizinine doğru formatta veri eklendiğinde tüm pipeline otomatik çalışır:<br><br>
                 • <b>Veri bağımsızlığı:</b> Prometheus, OpenSearch veya başka bir kaynak — format uyumu yeterli<br>
-                • <b>Tekrarlanabilirlik:</b> SEED=42, deterministik model eğitimi<br>
+                • <b>Tekrarlanabilirlik:</b> SEED=42 (model eğitimi), veri üreticisi SEED=20250101<br>
                 • <b>Yapılandırılabilirlik:</b> config.py üzerinden tarih aralığı, eşik değerleri, tahmin ufukları<br>
                 • <b>Ölçeklenebilirlik:</b> Yeni kaynak tipi veya servis eklemek için yalnızca feature_engineering.py güncellenir<br><br>
                 Bu tasarım farklı OpenStack kurulumlarına minimum değişiklikle entegre olmayı sağlar.""",
@@ -641,7 +640,7 @@ if page.startswith("📖"):
 # ═══════════════════════════════════════════════════════════════════════════════
 if page.startswith("🏠"):
     st.title("Bulut Altyapısı Proaktif İzleme ve Karar Destek Sistemi")
-    st.caption("OpenStack · Prometheus / Thanos · OpenSearch · Makine Öğrenmesi · SHAP Açıklanabilirlik")
+    st.caption("OpenStack · Sentetik operasyon verisi · Makine Öğrenmesi · SHAP Açıklanabilirlik")
 
     # ── Canlı durum kartları ──────────────────────────────────────────────────
     if results_exist():
@@ -696,18 +695,17 @@ if page.startswith("🏠"):
         st.subheader("Çözüm")
         st.markdown("""
         <div class="box">
-        Bu çalışma iki katmanlı bir yapay zekâ destekli karar destek mekanizması geliştirir:<br><br>
+        Bu çalışma yapay zekâ destekli bir karar destek mekanizması geliştirir:<br><br>
         <b>Katman 1 — Kapasite Tahmini (Regresyon):</b><br>
         Geçmiş kaynak kullanım trendlerini analiz ederek CPU, Bellek ve Disk kullanımını
         <b>24 saat ve 72 saat sonra</b> tahmin eder.
         Sistem yöneticisi kritik eşiğe kaç gün kaldığını önceden bilir.<br><br>
-        <b>Katman 2 — Sağlık Riski Sınıflandırması (Binary ML):</b><br>
-        Metrik verileri ile servis loglarını aynı analiz çerçevesinde birleştirerek
-        <b>"sonraki 4 saatte herhangi bir kritik olay gerçekleşecek mi?"</b>
-        sorusunu olasılıkla yanıtlar.<br><br>
+        <b>Katman 2 — Log İşleme Hattı:</b><br>
+        Saatlik log sayımlarından anomali, ön-arıza örüntüsü ve çok servisli (cascade)
+        bozulma sinyalleri çıkarır.<br><br>
         <b>Açıklanabilirlik (SHAP):</b><br>
         Tahminlerin <i>neden</i> üretildiğini Shapley değerleriyle gösterir:
-        "Bu risk uyarısı başta <i>error_rate_percent</i> ve <i>timeout_count</i> özelliklerinden kaynaklanıyor."<br><br>
+        her tahminde metrik, log ve zaman özelliklerinin katkı payı raporlanır.<br><br>
         <b>Öneri Motoru:</b><br>
         Tüm analiz çıktıları somut ve uygulanabilir operasyonel önerilere dönüştürülür.
         </div>
@@ -718,28 +716,28 @@ if page.startswith("🏠"):
 ┌─────────────────────────────────────────────────────────────────┐
 │                       VERİ KAYNAKLARI                           │
 │                                                                 │
-│  Prometheus / Thanos          OpenSearch                        │
+│  Sentetik veri üreticisi (data_generation/safir/)              │
 │  ┌─────────────────────┐      ┌──────────────────────────┐     │
-│  │ /api/v1/query_range │      │ openstack-logs-* index   │     │
+│  │ metrics.csv         │      │ log_features.csv         │     │
 │  │ CPU · Bellek · Disk │      │ Nova · Keystone · Neutron│     │
-│  │ API gecikme · Hata  │      │ Cinder log kayıtları     │     │
+│  │ API gecikme · Hata  │      │ Cinder log sayımları     │     │
 │  └──────────┬──────────┘      └─────────────┬────────────┘     │
 └─────────────┼───────────────────────────────┼────────────────── ┘
-              │  saatlik metrik (10 sütun)     │  log sayımları (18 sütun)
+              │  saatlik metrik (15 sütun)     │  log sayımları (25 sütun)
               └────────────────┬───────────────┘
                                ▼
               ┌────────────────────────────────┐
               │      ÖZELLİK MÜHENDİSLİĞİ      │
               │  rolling · lag · delta · zaman  │
-              │  132 türetilmiş özellik         │
+              │  263 aday özellik               │
               └────────────┬───────────────────┘
                            │
            ┌───────────────┴──────────────────┐
            ▼                                  ▼
 ┌──────────────────────┐          ┌──────────────────────────┐
-│   KAPASİTE TAHMİNİ   │          │  SAĞLIK SINIFLANDIRMASI  │
-│  LR · RF · GBT       │          │  LR · RF · GBT (binary)  │
-│  24h / 72h ufku       │          │  4h risk ufku            │
+│   KAPASİTE TAHMİNİ   │          │    LOG İŞLEME HATTI      │
+│  6 model, CV seçimi  │          │  anomali · örüntü ·      │
+│  24h / 72h ufku       │          │  cascade tespiti         │
 └──────────┬───────────┘          └─────────────┬────────────┘
            │                                    │
            └─────────────────┬──────────────────┘
@@ -756,8 +754,10 @@ if page.startswith("🏠"):
 
         st.markdown("""
         <div class="box">
-        Sistem verileri <b>data/raw/</b> dizininden okunmaktadır.
-        Metrik verisi Prometheus/Thanos'tan, log verisi OpenSearch'ten saatlik agreglenerek bu formata dönüştürülmüştür.
+        Sistem verileri <b>data/raw/</b> dizininden okunmaktadır. Bu çalışmadaki veri <b>sentetiktir</b>:
+        <code>data_generation/safir/generate.py</code> ile Safir Bulut ortamının yapısı ve ölçeği esas alınarak
+        üretilmiştir (2025-01-01 – 2026-06-30, saatlik, 101 proje, 628 kullanıcı, SEED=20250101, tekrarlanabilir).
+        Gerçek bir ortamda aynı formattaki veri Prometheus/Thanos ve OpenSearch'ten dışa aktarılabilir.
         </div>
         """, unsafe_allow_html=True)
 
@@ -767,9 +767,8 @@ if page.startswith("🏠"):
             st.markdown("#### 📡 Metrik Verileri")
             st.markdown("""
             <div class="box">
-            <b>Kaynak:</b> Prometheus / Thanos<br><br>
-            <code>GET /api/v1/query_range</code><br>
-            Saatlik resolüsyon, tüm compute node'ları agregasyonu.<br><br>
+            <b>Kaynak:</b> Sentetik üretim (gerçek ortamda Prometheus/Thanos'a karşılık gelir)<br><br>
+            Saatlik çözünürlük, küme geneli toplam.<br><br>
             <b>Kapsam:</b> vCPU, Bellek, Disk kullanım yüzdeleri,
             API gecikmesi, hata oranı, ağ trafiği, VM sayısı.
             </div>
@@ -792,13 +791,12 @@ if page.startswith("🏠"):
             st.markdown("#### 📋 Log Verileri")
             st.markdown("""
             <div class="box">
-            <b>Kaynak:</b> OpenSearch<br><br>
-            <code>POST /openstack-logs-*/_search</code><br>
-            Nova, Keystone, Neutron, Cinder log dosyaları
-            Filebeat ile OpenSearch'e iletilmekte, saatlik pencerede agreglenmektedir.<br><br>
+            <b>Kaynak:</b> Sentetik üretim (gerçek ortamda OpenSearch'e karşılık gelir)<br><br>
+            Nova, Keystone, Neutron, Cinder servislerine ait log sayımları metrik durumundan
+            Poisson süreciyle türetilir, saatlik pencerede tutulur.<br><br>
             <b>İki dosya:</b><br>
             1. <b>log_features.csv</b> — ML için saatlik log sayımları<br>
-            2. <b>raw_logs.csv</b> — Ham log satırı örnekleri
+            2. <b>raw_logs.csv.gz</b> — ~772 bin ham log satırı (oslo.log)
             </div>
             """, unsafe_allow_html=True)
 
@@ -835,7 +833,7 @@ if page.startswith("🏠"):
             files = [
                 ("data/raw/metrics.csv",     "Metrik verileri (vCPU / Bellek / Disk)",  raw_dir,  "metrics.csv"),
                 ("data/raw/log_features.csv","Saatlik log özellik agregasyonu",          raw_dir,  "log_features.csv"),
-                ("data/raw/raw_logs.csv",    "Ham log satırı örnekleri",                raw_dir,  "raw_logs.csv"),
+                ("data/raw/raw_logs.csv.gz", "Ham log satırları (oslo.log)",            raw_dir,  "raw_logs.csv.gz"),
                 ("data/processed/features.csv",    "Türetilmiş özellik matrisi",              proc_dir, "features.csv"),
             ]
 
@@ -881,8 +879,8 @@ if page.startswith("🏠"):
             from config import START_DATE, END_DATE, TRAIN_END_DATE
             st.markdown(f"""
             <div class="box">
-            <b>Veri aralığı:</b> {START_DATE} → {END_DATE} (saatlik çözünürlük)<br>
-            <b>Eğitim seti:</b> {START_DATE} → {TRAIN_END_DATE}<br>
+            <b>Veri aralığı:</b> {START_DATE} 00:00 → 2026-06-30 23:00 (saatlik, 13 104 nokta)<br>
+            <b>Eğitim seti:</b> {START_DATE} → {TRAIN_END_DATE} (hariç)<br>
             <b>Test seti:</b> {TRAIN_END_DATE} → {END_DATE}
             </div>
             """, unsafe_allow_html=True)
@@ -897,16 +895,16 @@ if page.startswith("🏠"):
             {
                 "no": "1️⃣",
                 "ad": "Veri Yükleme",
-                "girdi": "data/raw/ dizini (metrics.csv, log_features.csv, raw_logs.csv)",
+                "girdi": "data/raw/ dizini (metrics.csv, log_features.csv, raw_logs.csv.gz)",
                 "islem": [
                     "metrics.csv okunur → saatlik vCPU/Bellek/Disk/Gecikme/Hata sütunları",
                     "log_features.csv okunur → saatlik servis log sayımları",
-                    "raw_logs.csv okunur → ham log satırı örnekleri",
+                    "raw_logs.csv.gz okunur → ham log satırları",
                 ],
                 "cikti": "Pandas DataFrame'lere yüklenen metrik ve log verileri",
                 "sure": "<1 sn",
-                "not": "Veriler data/raw/ dizininde bulunmalıdır. "
-                       "Prometheus/OpenSearch entegrasyonunda bu adım API çağrısıyla değiştirilir.",
+                "not": "Bu çalışmada veri sentetiktir (data_generation/). "
+                       "Gerçek ortamda aynı formatta Prometheus/OpenSearch dışa aktarımı kullanılabilir.",
             },
             {
                 "no": "2️⃣",
@@ -920,63 +918,48 @@ if page.startswith("🏠"):
                     "Değişim hızı (delta): 1h/6h/24h farkları",
                     "Log hareketli toplamları: 6h mean ve 24h sum",
                 ],
-                "cikti": "data/processed/features.csv — 7,272 satır × 132 sütun",
+                "cikti": "data/processed/features.csv — 13,104 satır; 263 aday özellik",
                 "sure": "~2 sn",
-                "not": "İlk 168 saat lag nedeniyle NaN içerebilir; model eğitiminde dropna() uygulanır.",
+                "not": "İlk 168 saat lag nedeniyle NaN içerir ve atılır; hedef ufku test dönemine taşan eğitim satırları arındırılır.",
             },
             {
                 "no": "3️⃣",
                 "ad": "Kapasite Tahmini Modelleri",
-                "girdi": "features.csv — eğitim: Oca 2025–Mar 2026 (15 ay) / test: Nis–Haz 2026 (3 ay)",
+                "girdi": "features.csv — eğitim: Oca 2025–Mar 2026 (15 ay, son h saat arındırılır) / test: Nis–Haz 2026 (3 ay)",
                 "islem": [
-                    "3 kaynak (vCPU, Bellek, Disk) × 3 ufuk (24h, 72h, 168h) = 9 hedef değişken",
-                    "Her hedef için 7 model: LR, RF, GBT, XGBoost, LightGBM, CatBoost, MLP",
-                    "Toplam 63 model — çapraz doğrulama yok, zamansal bölünmüş test seti",
-                    "LR ve MLP için StandardScaler; ağaç tabanlı modeller ham özellik kullanır",
-                    "En düşük RMSE → 'yıldızlı' model → gelecek tahmini (kaç ay/gün kaldı)",
+                    "3 kaynak (vCPU, Bellek, Disk) × 2 ufuk (24h, 72h) = 6 senaryo",
+                    "6 model: LR, Lasso, RF, XGBoost, LightGBM, CatBoost + naif ve mevsimsel naif kıyas",
+                    "Pearson filtresiyle k ∈ {25, 50, 100, tümü} özellik; seçim her CV katmanında yeniden yapılır",
+                    "Hiperparametre + k + model seçimi: TimeSeriesSplit (3 katman, gap=h) CV RMSE",
+                    "Test kümesi yalnızca nihai raporlamada; seçilen model ile naif arasında Diebold–Mariano testi",
                 ],
-                "cikti": "63 .pkl model, capacity_results.json, 3 PNG grafik (karşılaştırma / tahmin / artık)",
-                "sure": "~15-20 dk (7 model × 9 hedef, GBT/XGBoost/CatBoost n_estimators=200)",
-                "not": "Disk tahmininde R² negatif: disk monoton artar, "
-                       "test dönemindeki ani spike'lar eğitim setinde görülmemiştir.",
+                "cikti": "capacity_results.json, capacity_summary.csv, capacity_cv_grid.csv, 3 PNG grafik, senaryo başına 1 .pkl",
+                "sure": "CV ızgarası 552 kurulum × 3 katman (8 çekirdekte paralel)",
+                "not": "Test dönemindeki kapasite genişletmeleri (20 Nis disk, 18 May vCPU/bellek) "
+                       "72 saatlik ufukta başarımı sınırlar.",
             },
             {
                 "no": "4️⃣",
-                "ad": "Sağlık Riski Sınıflandırması",
-                "girdi": "features.csv + risk etiketi (sonraki 4 saate bakış)",
-                "islem": [
-                    "Risk etiketi: sonraki 4 saatte CPU>85 VEYA Bellek>88 VEYA Hata>%5 VEYA Gecikme>1200ms",
-                    "class_weight='balanced' ile sınıf dengesizliği (risk ~%12) ele alınır",
-                    "LR (ölçeklenmiş), RF, GBT — aynı zamansal bölünmüş set",
-                    "Değerlendirme: Accuracy, Precision, Recall, F1, AUC-ROC",
-                ],
-                "cikti": "3 .pkl model, health_results.json, 3 PNG grafik",
-                "sure": "~30 sn",
-                "not": "AUC=1.0 değerleri: risk etiketi doğrudan metriklerden türetildiğinden "
-                       "modeller bu sinyalleri mükemmel öğrenebilir — operasyonel veri kalitesi.",
-            },
-            {
-                "no": "5️⃣",
                 "ad": "SHAP Açıklanabilirlik",
                 "girdi": "Eğitilmiş modeller + test seti (500 örneklem)",
                 "islem": [
-                    "TreeExplainer: ağaç tabanlı modeller için verimli Shapley değeri hesabı",
-                    "Her kapasite modeli için: bar, beeswarm, dependence grafikleri",
-                    "Sağlık modeli için: aynı görselleştirmeler",
-                    "CSV tablosu: tüm özellikler için ortalama |SHAP| önem sıralaması",
+                    "CV ile seçilen model açıklanır: ağaç modelleri TreeSHAP, doğrusal modeller LinearSHAP (ölçeklenmiş girdi)",
+                    "Her senaryo için: bar (kategoriye göre renkli), beeswarm, dependence grafikleri",
+                    "CSV tablosu: ortalama |SHAP| önem sıralaması ve metrik/log/zaman payları",
+                    "Arka plan ve örneklem sabit tohumla seçilir (tekrarlanabilir)",
                 ],
-                "cikti": "13 PNG grafik, 5 CSV tablo (results/reports/shap_*.csv)",
+                "cikti": "18 PNG grafik, 6 CSV tablo (results/reports/shap_*.csv)",
                 "sure": "~40 sn",
                 "not": "500 örneklem seçimi: tam test seti yerine örneklem "
                        "hesaplama süresini makul tutar (tam set ~10x yavaş).",
             },
             {
-                "no": "6️⃣",
+                "no": "5️⃣",
                 "ad": "Operasyonel Öneri Motoru",
                 "girdi": "Model çıktıları + SHAP sonuçları + son 72/168 saatlik veri",
                 "islem": [
-                    "Kapasite: son 72 saatin lineer trendi → kritik eşiğe kaç gün?",
-                    "Sağlık: son 48 saatlik test penceresinin ortalama risk olasılığı",
+                    "Kapasite: son genişletmeden sonraki ≤30 günün Theil–Sen trendi → kritik eşiğe kaç gün? (%90 GA)",
+                    "Log: son 24 saatlik anomali, ön-arıza örüntüsü ve cascade olayları",
                     "Trend: son 7 günün önceki 7 güne göre hata oranı ve gecikme artışı",
                     "SHAP top-1 özelliği → öneriye eklenir ('En etkili özellik: timeout_count')",
                     "Öncelik sıralaması: critical > warning > info",
@@ -1018,32 +1001,43 @@ if page.startswith("🏠"):
 
     # ─────────────────────────────────────────────────────────────────────────
     with t5:
-        st.subheader("Özellik Mühendisliği — 132 Özelliğin Dağılımı")
-
-        feat_cats = pd.DataFrame([
-            {"Kategori": "Ham metrik sütunları",       "Sayı": 9,  "Örnek": "cpu_usage_percent, api_latency_ms"},
-            {"Kategori": "Ham log özellik sütunları",   "Sayı": 17, "Örnek": "total_errors, timeout_count, nova_api_errors"},
-            {"Kategori": "Zaman özellikleri",           "Sayı": 7,  "Örnek": "hour_of_day, day_of_week, is_weekend"},
-            {"Kategori": "Rolling mean (3/6/12/24/168h)","Sayı": 25, "Örnek": "cpu_usage_percent_rmean_24h"},
-            {"Kategori": "Rolling std (3/6/12/24h)",    "Sayı": 20, "Örnek": "error_rate_percent_rstd_6h"},
-            {"Kategori": "Lag özellikleri (1/6/24/48/168h)","Sayı": 35,"Örnek": "memory_usage_percent_lag_168h"},
-            {"Kategori": "Delta (değişim hızı) özellikleri","Sayı": 9, "Örnek": "disk_usage_percent_delta_24h"},
-            {"Kategori": "Log rolling (mean 6h / sum 24h)","Sayı": 10, "Örnek": "total_errors_rmean_6h"},
-        ])
-        feat_cats["Toplam"] = feat_cats["Sayı"].cumsum()
-        st.dataframe(feat_cats, width='stretch', hide_index=True)
-        st.caption("Toplam: 132 özellik. Kapasite tahmininde hedef sütunlar (cpu_future_24h vb.) özellik listesinden hariç tutulur.")
+        st.subheader("Özellik Mühendisliği — Aday Özelliklerin Dağılımı")
+        _fp = os.path.join(DATA_DIR, "processed", "features.csv")
+        if os.path.exists(_fp):
+            from src.preprocessing.feature_engineering import _CAPACITY_RAW_COLS
+            from src.preprocessing.feature_selection import feature_category
+            from config import CAPACITY_TARGETS as _CT
+            _cols = [c for c in pd.read_csv(_fp, nrows=0).columns
+                     if c != "timestamp" and c not in _CT and c not in _CAPACITY_RAW_COLS]
+            def _kind(c):
+                for suf, lbl in [("_rmean_", "Hareketli ortalama"), ("_rstd_", "Hareketli std"),
+                                 ("_rsum_", "Hareketli toplam"), ("_lag_", "Gecikme (lag)"),
+                                 ("_delta_", "Değişim (delta)")]:
+                    if suf in c:
+                        return lbl
+                return "Ham / bileşik"
+            _fc = pd.DataFrame({"Kaynak": [feature_category(c) for c in _cols],
+                                "Tür": [_kind(c) for c in _cols]})
+            st.dataframe(_fc.value_counts().rename("Sayı").reset_index()
+                         .sort_values(["Kaynak", "Sayı"], ascending=[True, False]),
+                         width='stretch', hide_index=True)
+            st.caption(f"Toplam: {len(_cols)} aday özellik. Hedef yüzdeler ve ham kapasite "
+                       "sütunları (*_used, *_total) sızıntıyı önlemek için hariç tutulur.")
+        else:
+            st.info("Önce pipeline'ı çalıştırın (data/processed/features.csv).")
 
         st.divider()
-        st.subheader("Model Hiperparametreleri")
+        st.subheader("Model Hiperparametre Izgaraları (CV ile seçilir)")
+        from src.models.capacity_predictor import MODEL_GRIDS as _MG
         st.dataframe(pd.DataFrame([
-            {"Model":       "LinearRegression",       "Görev": "Kapasite",  "Parametre": "default"},
-            {"Model":       "RandomForestRegressor",  "Görev": "Kapasite",  "Parametre": "n_estimators=200, max_depth=12, min_samples_leaf=4"},
-            {"Model":       "GradientBoostingRegressor","Görev":"Kapasite", "Parametre": "n_estimators=200, max_depth=5, lr=0.08, subsample=0.85"},
-            {"Model":       "LogisticRegression",     "Görev": "Sağlık",   "Parametre": "C=0.5, class_weight=balanced, max_iter=2000"},
-            {"Model":       "RandomForestClassifier", "Görev": "Sağlık",   "Parametre": "n_estimators=200, max_depth=12, class_weight=balanced"},
-            {"Model":       "GradientBoostingClassifier","Görev":"Sağlık", "Parametre": "n_estimators=200, max_depth=5, lr=0.08, subsample=0.85"},
+            {"Model": _m, "Izgara boyutu": len(_g), "Izgara": "; ".join(str(p) for p in _g) or "varsayılan"}
+            for _m, (_c, _g, _l) in _MG.items()
         ]), width='stretch', hide_index=True)
+        _cs = os.path.join(REP_DIR, "capacity_summary.csv")
+        if os.path.exists(_cs):
+            st.markdown("**Seçilen kurulumlar:**")
+            st.dataframe(pd.read_csv(_cs)[["senaryo", "model", "k", "params", "cv_rmse"]],
+                         width='stretch', hide_index=True)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -1061,11 +1055,12 @@ elif page.startswith("📊"):
 
     with tab1:
         show_image(fig_path("metrics_overview.png"),
-                   "CPU, Bellek, Disk, API Gecikmesi, Hata Oranı, VM Sayısı. "
-                   "Kırmızı gölge = yüksek yük dönemi. Kesikli yatay çizgi = kritik eşik.")
+                   "vCPU, Bellek, Disk, API Gecikmesi, Hata Oranı, VM Sayısı (günlük ortalama + min–maks bandı). "
+                   "Kırmızı gölge = kayıtlı olay penceresi · kesikli kırmızı = kritik eşik · "
+                   "yeşil noktalı = kapasite genişletmesi · siyah = eğitim/test sınırı.")
         st.markdown("""<div class="box">
         <b>Grafiği nasıl okumalı?</b><br>
-        • <b>Disk:</b> Monoton artış — log ve snapshot birikimi. Lineer ekstrapolasyon ile ne zaman dolacağı hesaplanır.<br>
+        • <b>Disk:</b> Genişletmeler arasında yavaş artış; kapasite eklendiğinde yüzde ani düşer. Eşiğe kalan süre Theil–Sen eğimi ile kestirilir.<br>
         • <b>Bellek:</b> VM sayısı arttıkça yavaş artış trendi.<br>
         • <b>CPU:</b> Günlük ve haftalık örüntü belirgin; yoğun dönemlerde ani spike.<br>
         • <b>Hata Oranı:</b> Normalde düşük seviyelerde, yük artışlarında belirgin yükseliş gösterir.
@@ -1073,10 +1068,10 @@ elif page.startswith("📊"):
 
     with tab2:
         show_image(fig_path("log_analysis.png"),
-                   "Üst: servise göre saatlik hata (stacked alan). Alt: 10 ay toplam hata tipi dağılımı.")
+                   "Üst: servise göre günlük hata sayısı (yığılmış alan). Alt: 18 aylık toplam hata ve erken uyarı tipi dağılımı (log ölçek).")
         st.markdown("""<div class="box">
         Log verileri ML için <b>saatlik pencerede agregle</b> edilmiştir.
-        Her saat için 6 servisin hata sayısı + 7 hata tipi sayımı + kritik log sayısı hesaplanır.
+        Her saat için 6 servisin hata sayısı, 8 hata tipi + kritik log sayımı ve 7 erken uyarı tipi sayımı hesaplanır.
         Bu özellikler metrik verisiyle timestamp üzerinden birleştirilerek tek özellik matrisine dönüşür.
         </div>""", unsafe_allow_html=True)
 
@@ -1084,7 +1079,7 @@ elif page.startswith("📊"):
         try:
             mc  = os.path.join(DATA_DIR, "raw", "metrics.csv")
             lc  = os.path.join(DATA_DIR, "raw", "log_features.csv")
-            rc  = os.path.join(DATA_DIR, "raw", "raw_logs.csv")
+            rc  = os.path.join(DATA_DIR, "raw", "raw_logs.csv.gz")
             c1,c2,c3 = st.columns(3)
             c1.metric("Metrik Satırı",   f"{len(pd.read_csv(mc)):,}")
             c2.metric("Log Özellik",     f"{len(pd.read_csv(lc)):,}")
@@ -1093,7 +1088,7 @@ elif page.startswith("📊"):
                 st.dataframe(pd.read_csv(mc).head(10), width='stretch')
             with st.expander("log_features.csv — ilk 10 satır"):
                 st.dataframe(pd.read_csv(lc).head(10), width='stretch')
-            with st.expander("raw_logs.csv — 15 rastgele satır"):
+            with st.expander("raw_logs.csv.gz — 15 rastgele satır"):
                 raw = pd.read_csv(rc)
                 st.dataframe(raw.sample(min(15, len(raw)), random_state=1), width='stretch')
         except Exception as e:
@@ -1106,13 +1101,14 @@ elif page.startswith("📊"):
 elif page.startswith("📈"):
     from config import FORECAST_HORIZONS, TRAIN_END_DATE, END_DATE, START_DATE
     st.title("📈 Kapasite Tahmini")
-    n_algo     = 7  # LR, RF, GBT, XGBoost, LightGBM, CatBoost, MLP
-    test_period = f"{pd.Timestamp(TRAIN_END_DATE).strftime('%b %Y')} – {pd.Timestamp(END_DATE).strftime('%b %Y')}"
+    n_algo     = 6  # LR, Lasso, RF, XGBoost, LightGBM, CatBoost
+    _h1 = pd.Timedelta(hours=1)
+    test_period = f"{pd.Timestamp(TRAIN_END_DATE).strftime('%b %Y')} – {(pd.Timestamp(END_DATE) - _h1).strftime('%b %Y')}"
     horizon_str = " / ".join(f"{h}h" for h in FORECAST_HORIZONS)
     st.markdown(f"""<div class="box">
-    <b>{n_algo} model</b> (LR, RF, GBT, XGBoost, LightGBM, CatBoost, MLP) × <b>3 kaynak</b> (vCPU, Bellek, Disk) × <b>{len(FORECAST_HORIZONS)} ufuk</b> ({horizon_str}) = <b>{n_algo * 3 * len(FORECAST_HORIZONS)} model</b>.<br>
-    Eğitim: {pd.Timestamp(START_DATE).strftime('%b %Y')} – {pd.Timestamp(TRAIN_END_DATE).strftime('%b %Y')} (15 ay) · Test: {test_period} (3 ay, zamansal bölünmüş).<br>
-    ★ simgesi: her kaynak–ufuk çifti için en düşük RMSE'ye sahip model. Gelecek tahmini bu modelle yapılır.
+    <b>{n_algo} model</b> (LR, Lasso, RF, XGBoost, LightGBM, CatBoost) × <b>3 kaynak</b> (vCPU, Bellek, Disk) × <b>{len(FORECAST_HORIZONS)} ufuk</b> ({horizon_str}); kıyas: naif ve mevsimsel naif.<br>
+    Eğitim: {pd.Timestamp(START_DATE).strftime('%b %Y')} – {(pd.Timestamp(TRAIN_END_DATE) - _h1).strftime('%b %Y')} (15 ay) · Test: {test_period} (3 ay, zamansal bölünmüş).<br>
+    ★ simgesi: eğitim kümesinde zaman serisi çapraz doğrulamasıyla (CV RMSE) seçilen model. Test kümesi seçimde kullanılmaz.
     </div>""", unsafe_allow_html=True)
 
     cap = load_json("capacity_results.json")
@@ -1137,6 +1133,18 @@ elif page.startswith("📈"):
                 "RMSE":   round(mv["RMSE"], 3),
                 "R²":     round(mv["R2"],   4),
                 "MAPE":   round(mv.get("MAPE", 0), 2),
+                "MASE":   round(mv.get("MASE", 0), 3),
+                "CV RMSE": mv.get("cv_rmse"),
+                "k":      mv.get("k"),
+                "_sel":   mname == val.get("selected_model"),
+            })
+        for bname, mv in val.get("baselines", {}).items():
+            rows.append({
+                "Kaynak": _res_tr.get(val["resource"], val["resource"]),
+                "Ufuk":   f"{val['horizon_h']}s", "Model": bname,
+                "MAE": round(mv["MAE"], 3), "RMSE": round(mv["RMSE"], 3),
+                "R²": round(mv["R2"], 4), "MAPE": round(mv.get("MAPE", 0), 2),
+                "MASE": round(mv.get("MASE", 0), 3), "CV RMSE": None, "k": None, "_sel": False,
             })
     df_res = pd.DataFrame(rows)
 
@@ -1150,11 +1158,8 @@ elif page.startswith("📈"):
             with tab:
                 horizon_key = f"{horizon}s"
                 sub = df_res[df_res["Ufuk"] == horizon_key].drop(columns="Ufuk").copy()
-                best_set = set()
-                for kaynak in sub["Kaynak"].unique():
-                    idx = sub[sub["Kaynak"] == kaynak]["RMSE"].idxmin()
-                    best_set.add(idx)
-                sub[""] = sub.index.map(lambda i: "★ EN İYİ" if i in best_set else "")
+                sub[""] = sub["_sel"].map(lambda v: "★ SEÇİLEN (CV)" if v else "")
+                sub = sub.drop(columns="_sel")
                 st.dataframe(
                     sub,
                     column_config={
@@ -1172,26 +1177,26 @@ elif page.startswith("📈"):
         <b>RMSE</b>: Kök Ortalama Kare Hata (büyük sapmaları cezalandırır) ·
         <b>R²</b>: 1=mükemmel, 0=ortalama, negatif=ortalamadan kötü ·
         <b>MAPE</b>: Yüzde bazlı hata<br>
-        Disk R²<0: monoton artış + test setindeki spike'lar eğitim setinde görülmemiş → lineer ekstrapolasyon tamamlayıcı olarak kullanılır.
+        <b>MASE</b>: Eğitimdeki naif tahmine göre ölçeklenmiş hata (&lt;1 → naiften iyi).<br>
+        Test döneminde iki kapasite genişletmesi (20 Nis disk, 18 May vCPU/bellek) kullanım yüzdesinde öngörülemeyen basamak düşüşleri yaratır.
         </div>""", unsafe_allow_html=True)
 
         show_image(fig_path("capacity_forecasts.png"),
                    "Gerçek (mavi) ve tahmin (kırmızı kesikli). Her satır bir kaynak.")
         show_image(fig_path("capacity_model_comparison.png"),
-                   "Her kaynak için üç modelin RMSE karşılaştırması.")
+                   "Tüm modellerin ve naif kıyasların test RMSE karşılaştırması (▲: CV ile seçilen).")
         show_image(fig_path("capacity_residuals.png"),
                    "Hata dağılımı histogramı: sıfır hata (kırmızı kesikli) etrafında simetrik dağılım iyi kalibrasyonu gösterir. Turuncu noktalı çizgi ort. hatayı gösterir.")
 
     with outer_tab2:
         st.markdown("""<div class="box">
-        Her kaynak için <b>en düşük RMSE</b>'ye sahip 24s ufuklu ML modeli seçilir ve iteratif
-        ileriye tahmin yapılır. Tam 1.5 yıllık veri geçmişi kullanılır — kırpılmaz —
-        böylece disk gibi yavaş büyüyen kaynaklar da doğru büyüme trendi korunur. Maks. 10 yıl ileri bakılır.<br>
+        Eşiğe kalan süre, son kapasite genişletmesinden sonraki en fazla 30 günün günlük ortalamalarına
+        uydurulan <b>Theil–Sen</b> eğimiyle hesaplanır; %90 güven aralığı 7 günlük blok bootstrap ile verilir.<br>
         <b>Konfigüre Eşik:</b> vCPU %90 · Bellek %88 · Disk %85 &nbsp;|&nbsp;
         <b>%100 Tarihi:</b> Fiziksel kapasitenin tamamen dolacağı tahmini an
         </div>""", unsafe_allow_html=True)
 
-        with st.spinner("ML modelleri ile eşik tarihleri hesaplanıyor…"):
+        with st.spinner("Eşik tarihleri hesaplanıyor…"):
             try:
                 sys.path.insert(0, BASE)
                 from src.preprocessing.feature_engineering import build_feature_matrix
@@ -1219,8 +1224,10 @@ elif page.startswith("📈"):
                     est  = info.get("estimated_date")
                     days = info.get("days_to_threshold")
                     stb  = info.get("stable", False)
+                    if stb is None:
+                        return "Yetersiz veri", "—"
                     if stb or est is None:
-                        return "Kararlı (>10 yıl)", "—"
+                        return "Artış eğilimi yok", "—"
                     d = int(days) if days else 0
                     m = round(d / 30.44, 1)
                     return est, f"~{m} ay (~{d} gün)"
@@ -1286,69 +1293,6 @@ elif page.startswith("📈"):
 # ═══════════════════════════════════════════════════════════════════════════════
 #  SAĞLIK SINIFLANDIRMASI
 # ═══════════════════════════════════════════════════════════════════════════════
-elif page.startswith("🩺"):
-    st.title("🩺 Sağlık Riski Sınıflandırması")
-    st.markdown("""<div class="box">
-    <b>Soru:</b> Sonraki 4 saatte herhangi bir kritik eşik aşılacak mı? (0=Güvenli, 1=Riskli)<br>
-    Risk oranı ~%12 → sınıf dengesizliği <code>class_weight='balanced'</code> ile ele alınır.
-    Birincil değerlendirme metriği: <b>F1 skoru</b>.
-    </div>""", unsafe_allow_html=True)
-
-    health = load_json("health_results.json")
-    if not health:
-        st.warning("Sağlık sonuçları bulunamadı.")
-        st.stop()
-
-    best_f1 = max(v["F1"] for v in health["models"].values())
-    rows = []
-    for mname, mv in health["models"].items():
-        rows.append({
-            "Model":     mname,
-            "Accuracy":  round(mv["Accuracy"],  3),
-            "Precision": round(mv["Precision"], 3),
-            "Recall":    round(mv["Recall"],    3),
-            "F1 Skoru":  round(mv["F1"],        3),
-            "AUC-ROC":   round(mv["AUC-ROC"],   3),
-            "":          "★ EN İYİ" if mv["F1"] == best_f1 else "",
-        })
-    df_h = pd.DataFrame(rows)
-    st.dataframe(
-        df_h,
-        column_config={
-            "Accuracy":  st.column_config.NumberColumn(format="%.3f"),
-            "Precision": st.column_config.NumberColumn(format="%.3f"),
-            "Recall":    st.column_config.NumberColumn(format="%.3f"),
-            "F1 Skoru":  st.column_config.NumberColumn(format="%.3f"),
-            "AUC-ROC":   st.column_config.NumberColumn(format="%.3f"),
-            "":          st.column_config.TextColumn("", width="small"),
-        },
-        width='stretch', hide_index=True,
-    )
-
-    st.markdown("""<div class="box">
-    <b>Precision</b>: "Riskli" dediğinde ne kadar haklı? (az yanlış alarm) ·
-    <b>Recall</b>: Gerçek risklerin kaçı yakalandı? (az kaçan incident) ·
-    <b>F1</b>: İkisinin dengesi · <b>AUC-ROC</b>: Tüm eşiklerde ayrıştırma gücü
-    </div>""", unsafe_allow_html=True)
-
-    c1, c2 = st.columns(2)
-    with c1:
-        show_image(fig_path("health_roc_curves.png"), "Eğri sola-yukarı = daha iyi. Kesikli = rastgele (AUC=0.5).")
-    with c2:
-        show_image(fig_path("health_confusion_matrices.png"), "Satır=gerçek, sütun=tahmin.")
-
-    show_image(fig_path("health_risk_timeline.png"),
-               "Üst: gerçek risk etiketleri. Alt: en iyi modelin her saat için risk olasılığı (0–1).")
-    show_image(fig_path("health_calibration.png"),
-               "Reliability Diagram: iyi kalibre modelde tahmin edilen olasılık gerçek oranla örtüşür (diyagonal). Kesikli çizgi = mükemmel kalibrasyon.")
-    st.markdown("""<div class="box">
-    İyi bir model risk olasılığını incident başlamadan <b>birkaç saat öncesinde</b> yükseltir —
-    bu proaktif izlemenin temel göstergesidir. Olasılık 0.5 eşiğini aşınca "riskli" kararı üretilir.<br>
-    <b>Reliability Diagram</b>: Modelin "0.8 olasılık" dediğinde gerçekten ~%80 oranında riskli mi?
-    Eğri diyagonale yakınsa model iyi kalibre demektir.
-    </div>""", unsafe_allow_html=True)
-
-
 # ═══════════════════════════════════════════════════════════════════════════════
 #  SHAP
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -1362,14 +1306,14 @@ elif page.startswith("🔍"):
     </div>""", unsafe_allow_html=True)
 
     from config import FORECAST_HORIZONS
-    tab_cpu, tab_mem, tab_disk, tab_sag = st.tabs([
-        "CPU Tahmini", "Bellek Tahmini", "Disk Tahmini", "Sağlık Riski",
-    ])
-    _shap_horizons = FORECAST_HORIZONS
+    _cap_json = load_json("capacity_results.json") or {}
+    tab_cpu, tab_mem, tab_disk = st.tabs(["vCPU Tahmini", "Bellek Tahmini", "Disk Tahmini"])
 
-    def _shap_sec(res_key, horizon, title, yorum):
+    def _shap_sec(res_key, horizon, title):
+        sel = _cap_json.get(f"{res_key}_{horizon}h", {}).get("selected_model", "?")
+        st.caption(f"Açıklanan model (CV ile seçilen): {sel}")
         show_image(fig_path(f"shap_capacity_bar_{res_key}_{horizon}h.png"),
-                   f"{title} — En Önemli 20 Özellik (bar)")
+                   f"{title} — En önemli 20 özellik (mavi=metrik, turuncu=log, yeşil=zaman)")
         show_image(fig_path(f"shap_capacity_beeswarm_{res_key}_{horizon}h.png"),
                    "Her nokta=test örneği. Renk=özellik değeri (kırmızı=yüksek). "
                    "Yatay=SHAP katkısı (sağ=tahmin artar).")
@@ -1377,50 +1321,22 @@ elif page.startswith("🔍"):
                    "X=özellik değeri, Y=SHAP katkısı. Pozitif SHAP → tahmin artar.")
         csv_p = os.path.join(REP_DIR, f"shap_capacity_{res_key}_{horizon}h.csv")
         if os.path.exists(csv_p):
-            with st.expander("SHAP Özellik Önem Tablosu (tüm 132 özellik)"):
-                df_s = pd.read_csv(csv_p)
+            df_s = pd.read_csv(csv_p)
+            if "category" in df_s.columns:
+                share = df_s.groupby("category")["share"].sum().mul(100).round(1)
+                st.markdown(f'<div class="box">Toplam |SHAP| payı — ' +
+                            " · ".join(f"<b>{k}</b>: %{v}" for k, v in share.items()) +
+                            "</div>", unsafe_allow_html=True)
+            with st.expander(f"SHAP özellik önem tablosu ({len(df_s)} özellik)"):
                 df_s["importance"] = df_s["importance"].round(4)
                 st.dataframe(df_s.head(30), width='stretch', hide_index=True)
-        st.markdown(f'<div class="box">{yorum}</div>', unsafe_allow_html=True)
 
-    with tab_cpu:
-        h = st.radio("Ufuk", _shap_horizons, horizontal=True, key="sh_cpu")
-        _shap_sec("vcpu_usage_percent", h, f"vCPU — {h}s ufku",
-                  "vCPU tahmini için <b>kısa vadeli hareketli ortalama</b> (vcpu_rmean_3h, vcpu_lag_1h) "
-                  "en yüksek SHAP değerini alır: vCPU kullanımı güçlü süreklilik gösterir. "
-                  "Incident dönemlerinde <b>log hata sayımları ve gecikme metrikleri</b> devreye girer.")
-
-    with tab_mem:
-        h2 = st.radio("Ufuk", _shap_horizons, horizontal=True, key="sh_mem")
-        _shap_sec("memory_usage_percent", h2, f"Bellek — {h2}s ufku",
-                  "Bellek yavaş artış trendine sahip olduğundan <b>week_of_year</b> ve "
-                  "<b>168h hareketli ortalama</b> önemli rol oynar. "
-                  "VM yaratma patlamalarında <b>vm_count lag</b> özellikleri de belirleyici.")
-
-    with tab_disk:
-        h3 = st.radio("Ufuk", _shap_horizons, horizontal=True, key="sh_disk")
-        _shap_sec("disk_usage_percent", h3, f"Disk — {h3}s ufku",
-                  "<b>disk_rmean_168h</b> ve <b>week_of_year</b> temel belirleyici: "
-                  "disk monoton artar. Negatif R² disk tahmininin zorluğunu gösterir; "
-                  "lineer ekstrapolasyon bu modeli tamamlamak için kullanılır.")
-
-    with tab_sag:
-        show_image(fig_path("shap_health_bar.png"), "Sağlık Riski — En Önemli 20 Özellik")
-        show_image(fig_path("shap_health_beeswarm.png"),
-                   "Kırmızı=yüksek özellik değeri risk olasılığını artırıyor; mavi=azaltıyor.")
-        show_image(fig_path("shap_health_dep.png"), "En etkili 2 özelliğin bağımlılık grafiği.")
-        csv_h = os.path.join(REP_DIR, "shap_health.csv")
-        if os.path.exists(csv_h):
-            with st.expander("SHAP Özellik Önem Tablosu — Sağlık Riski"):
-                df_sh = pd.read_csv(csv_h)
-                df_sh["importance"] = df_sh["importance"].round(4)
-                st.dataframe(df_sh.head(30), width='stretch', hide_index=True)
-        st.markdown("""<div class="box">
-        Sağlık riskinde en belirleyici özellik <b>error_rate_percent</b> ve log türevleri
-        (<b>timeout_count</b>, <b>db_connection_count</b>). Bu, risk tespitinin
-        yalnızca kaynak metriğiyle değil, <b>servis log verisiyle birlikte</b>
-        yapılması gerektiğinin somut SHAP kanıtıdır.
-        </div>""", unsafe_allow_html=True)
+    for _tab, _key, _lbl in [(tab_cpu, "vcpu_usage_percent", "vCPU"),
+                             (tab_mem, "memory_usage_percent", "Bellek"),
+                             (tab_disk, "disk_usage_percent", "Disk")]:
+        with _tab:
+            _h = st.radio("Ufuk", FORECAST_HORIZONS, horizontal=True, key=f"sh_{_key}")
+            _shap_sec(_key, _h, f"{_lbl} — {_h}s ufku")
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -1430,8 +1346,8 @@ elif page.startswith("💡"):
     st.title("💡 Operasyonel Öneriler")
     st.markdown("""<div class="box">
     Model çıktıları + SHAP top özelliği → kural motoru → önceliklendirilmiş öneriler.<br>
-    <b>3 kaynak:</b> Kapasite trendi (72s lineer ekstrapolasyon) ·
-    Sağlık riski (48s pencere ortalaması) · Trend bozulması (7g/7g karşılaştırma).
+    <b>3 kaynak:</b> Kapasite trendi (Theil–Sen, %90 güven aralığı) ·
+    Log anomalileri ve ön-arıza örüntüleri · Trend bozulması (7g/7g karşılaştırma).
     </div>""", unsafe_allow_html=True)
 
     rec_data = load_json("recommendations.json")
@@ -1585,7 +1501,7 @@ elif page.startswith("🤖"):
         "🚀 Analiz Et",
         type="primary",
         disabled=(not anthropic_key and not openai_key),
-        use_container_width=True,
+        width='stretch',
     )
 
     if run_btn:
@@ -1602,21 +1518,17 @@ elif page.startswith("🤖"):
                 feature_df = build_feature_matrix(metrics_df, log_df)
 
                 cap_res    = load_json("capacity_results.json")
-                health_res = load_json("health_results.json")
-
-                # SHAP CSV'lerinden top özellikleri yükle
-                shap_health = {}
-                shap_h_path = os.path.join(REP_DIR, "shap_health.csv")
-                if os.path.exists(shap_h_path):
-                    df_sh = pd.read_csv(shap_h_path)
-                    shap_health = {"top_features": df_sh.head(10).to_dict("records")}
 
                 shap_cap = {}
-                for fname in os.listdir(REP_DIR):
-                    if fname.startswith("shap_capacity_cpu") and fname.endswith(".csv"):
-                        df_sc = pd.read_csv(os.path.join(REP_DIR, fname))
-                        shap_cap["cpu_24h"] = {"top_features": df_sc.head(5).to_dict("records")}
-                        break
+                for _c in ["vcpu_usage_percent", "memory_usage_percent", "disk_usage_percent"]:
+                    _p = os.path.join(REP_DIR, f"shap_capacity_{_c}_24h.csv")
+                    if os.path.exists(_p):
+                        df_sc = pd.read_csv(_p)
+                        shap_cap[f"{_c}_24h"] = {
+                            "top_features": df_sc.head(10)[["feature", "importance"]].to_dict("records")}
+
+                from src.log_analysis.log_processor import run_log_pipeline
+                log_insights = run_log_pipeline(log_df)
 
                 advisor = LLMAdvisor(
                     anthropic_key=anthropic_key,
@@ -1637,6 +1549,7 @@ elif page.startswith("🤖"):
                 shap_cap,
                 capacity_results=cap_res,
                 recommendations=saved_recs,
+                log_insights=log_insights,
             )
 
         responses = result.get("responses", {})

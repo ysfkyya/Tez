@@ -77,14 +77,14 @@ def build_prompt(context: dict) -> str:
         thr   = info.get("threshold", 90)
         trend = info.get("daily_trend", 0)
         if info.get("stable"):
-            cap_lines.append(f"  {lbl}: %{cur:.1f} → Kararlı (>180 gün, +{trend:.3f}%/gün)")
+            cap_lines.append(f"  {lbl}: %{cur:.1f} → Artış eğilimi yok ({trend:+.3f}%/gün)")
         elif info.get("estimated_date"):
             days   = int(info.get("days_to_threshold", 0))
             months = info.get("months_to_threshold")
             time_s = f"~{months:.1f} ay / ~{days} gün" if months else f"~{days} gün"
             cap_lines.append(
                 f"  {lbl}: %{cur:.1f} → Eşik %{thr} | Tahmini dolum: "
-                f"{info['estimated_date']} ({time_s}) | +{trend:.3f}%/gün"
+                f"{info['estimated_date']} ({time_s}) | {trend:+.3f}%/gün"
             )
         else:
             cap_lines.append(f"  {lbl}: %{cur:.1f} → Eşik %{thr} (yetersiz veri)")

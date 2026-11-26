@@ -2,7 +2,7 @@
 # ============================================================
 #  Bulut Altyapısı Proaktif İzleme — Kurulum Scripti
 #  Kullanım: bash setup.sh
-#  Sadece ilk kurulumda çalıştırılır (~15-20 dk)
+#  Sadece ilk kurulumda çalıştırılır
 # ============================================================
 set -euo pipefail
 
@@ -77,9 +77,9 @@ source venv/bin/activate
 info "Sanal ortam aktif: $(which python3)"
 
 # ── Bağımlılıklar ─────────────────────────────────────────────────────────────
-info "Bağımlılıklar yükleniyor (requirements.txt)..."
+info "Bağımlılıklar yükleniyor (requirements-lock.txt — tezdeki sürümler)..."
 pip install --upgrade pip -q
-pip install -r requirements.txt -q
+pip install -r requirements-lock.txt -q
 info "Tüm bağımlılıklar yüklendi."
 
 # ── Dizin yapısı ──────────────────────────────────────────────────────────────

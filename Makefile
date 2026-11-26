@@ -2,7 +2,10 @@
 # CloudMon — kök Makefile
 #
 # Hedefler:
+#   make data       -> Sentetik veriyi yeniden üret (SEED=42, bayt düzeyinde aynı çıktı)
 #   make run        -> CloudMon pipeline'ı baştan sona çalıştır
+#   make experiments-> Tez deneyleri (filtre karşılaştırması, ablasyon, rolling-origin, log doğrulama)
+#   make all-results-> run + experiments (tezdeki tüm sayılar)
 #   make setup      -> Python sanal ortamını kur ve bağımlılıkları yükle
 #   make dashboard  -> Gerçek zamanlı izleme panosunu başlat
 #   make clean      -> Üretilmiş çıktıları (figures, reports) temizle
@@ -25,14 +28,17 @@ RESIMLER    := $(TEZ_DIR)/resimler
 VENV        := $(CLOUDMON)/venv
 PY          := $(VENV)/bin/python
 
-.PHONY: help run setup dashboard clean tez tez-clean tez-force figures
+.PHONY: help data run experiments all-results setup dashboard clean tez tez-clean tez-force figures
 
 help:
 	@echo ""
 	@echo "CloudMon — Bulut Altyapısı Proaktif İzleme Sistemi"
 	@echo "====================================================="
 	@echo "  make setup      -> sanal ortam kur + bağımlılıkları yükle"
+	@echo "  make data       -> sentetik veriyi yeniden üret (tekrarlanabilir)"
 	@echo "  make run        -> tüm pipeline'ı çalıştır (6 adım)"
+	@echo "  make experiments-> tez deneylerini çalıştır (run sonrası)"
+	@echo "  make all-results-> run + experiments"
 	@echo "  make dashboard  -> gerçek zamanlı izleme panosunu başlat"
 	@echo "  make clean      -> üretilmiş grafikler ve raporları temizle"
 	@echo ""
@@ -49,25 +55,36 @@ setup:
 	@echo "→ Sanal ortam oluşturuluyor: $(VENV)"
 	python3 -m venv $(VENV)
 	$(PY) -m pip install --upgrade pip
-	$(PY) -m pip install -r $(CLOUDMON)/requirements.txt
+	$(PY) -m pip install -r $(CLOUDMON)/requirements-lock.txt
 	@echo "→ Kurulum tamamlandı. Çalıştırmak için: make run"
+
+data:
+	cd $(CLOUDMON) && $(abspath $(PY)) data_generation/safir/generate.py data/raw
+	cd $(CLOUDMON) && $(abspath $(PY)) data_generation/safir/events_to_incidents.py
 
 run:
 	@echo "→ CloudMon pipeline başlatılıyor..."
 	$(PY) $(CLOUDMON)/main.py
 
+experiments:
+	$(PY) $(CLOUDMON)/experiments/feature_selection_experiment.py
+	$(PY) $(CLOUDMON)/experiments/ablation_experiment.py
+	$(PY) $(CLOUDMON)/experiments/rolling_origin_experiment.py
+	$(PY) $(CLOUDMON)/experiments/log_pipeline_validation.py
+	$(PY) $(CLOUDMON)/experiments/k_model_grid_test.py
+
+all-results: run experiments
+
 dashboard:
-	@echo "→ Dashboard başlatılıyor (http://localhost:8050)"
-	$(PY) $(CLOUDMON)/dashboard.py
+	@echo "→ Dashboard başlatılıyor (http://localhost:8501)"
+	$(VENV)/bin/streamlit run $(CLOUDMON)/dashboard.py
 
 clean:
 	@echo "→ Üretilmiş grafikler temizleniyor (veri ve kod korunuyor)"
-	rm -f $(CLOUDMON)/results/figures/*.png
-	rm -f $(CLOUDMON)/results/reports/capacity_results.json
-	rm -f $(CLOUDMON)/results/reports/recommendations.json
-	rm -f $(CLOUDMON)/results/reports/recommendations.txt
-	rm -f $(CLOUDMON)/results/reports/shap_*.csv
-	rm -f $(CLOUDMON)/data/processed/*.csv
+	rm -rf $(CLOUDMON)/results/figures $(CLOUDMON)/results/reports
+	rm -rf $(CLOUDMON)/results/feature_selection $(CLOUDMON)/results/ablation
+	rm -rf $(CLOUDMON)/results/rolling_origin $(CLOUDMON)/results/log_validation
+	rm -f $(CLOUDMON)/data/processed/*.csv $(CLOUDMON)/data/processed/models/*.pkl
 	@echo "→ Temizlendi."
 
 # ── Tez derlemesi ──────────────────────────────────────────────────

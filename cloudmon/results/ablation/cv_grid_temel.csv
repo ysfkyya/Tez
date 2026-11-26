@@ -1,0 +1,553 @@
+scenario,model,params,cv_rmse,cv_rmse_std,cv_folds,k,space
+vcpu_usage_percent_24h,Linear Regression,{},13.740241332792245,7.641907778613867,"[24.545, 8.5407, 8.135]",25,temel
+vcpu_usage_percent_24h,Linear Regression,{},28.091698894338204,16.585697001298197,"[48.0234, 28.8345, 7.4173]",50,temel
+vcpu_usage_percent_24h,Linear Regression,{},28.17198561917049,6.280814249537074,"[33.7566, 31.3615, 19.3979]",100,temel
+vcpu_usage_percent_24h,Linear Regression,{},101.4505432762183,102.2369301680425,"[246.0339, 29.7244, 28.5933]",157,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.001}",12.67483819291551,6.164708609619196,"[21.3908, 8.4891, 8.1446]",25,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.001}",27.426142067819466,15.927806239715515,"[46.3639, 28.5196, 7.3949]",50,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.001}",24.21123255803374,4.424167723087239,"[23.2051, 30.0623, 19.3664]",100,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.001}",90.48161987218292,93.46899664681594,"[222.6111, 27.7376, 21.0961]",157,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.01}",11.209778907181517,4.127698891588055,"[17.0472, 8.2656, 8.3166]",25,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.01}",21.36262948459964,9.938834787722524,"[30.0741, 26.5596, 7.4542]",50,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.01}",18.57075287808711,5.8308438790850134,"[12.1734, 26.2754, 17.2635]",100,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.01}",42.776587275017626,28.15575307699837,"[82.3236, 27.0212, 18.9849]",157,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.03}",9.46728278710348,1.4534881268347828,"[11.5122, 8.264, 8.6257]",25,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.03}",15.629891855487394,6.797092791795962,"[15.0421, 24.2329, 7.6147]",50,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.03}",13.491152736762723,3.5524105718177887,"[10.9107, 18.5144, 11.0484]",100,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.03}",16.499697958293726,6.665962312227431,"[14.3071, 25.5362, 9.6558]",157,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.1}",10.367541305956435,2.135270798311335,"[13.3257, 8.3629, 9.4141]",25,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.1}",11.146067133124737,3.7253134275274946,"[16.3859, 9.0004, 8.0519]",50,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.1}",13.701221460744529,3.692648912677325,"[14.2132, 17.946, 8.9445]",100,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.1}",14.63057129030308,7.986711405539482,"[10.3185, 25.8274, 7.7458]",157,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.3}",10.617573977114636,2.2431517954435227,"[13.7545, 8.64, 9.4582]",25,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.3}",11.133351092927846,3.0238087663849607,"[15.4044, 9.1812, 8.8144]",50,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.3}",13.818748704056048,3.6801183025101722,"[15.2345, 17.4481, 8.7736]",100,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 0.3}",16.65702200941735,6.680407885940836,"[17.7305, 24.2491, 7.9915]",157,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 1.0}",10.655521302726312,2.2058442357709165,"[13.7729, 8.9974, 9.1962]",25,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 1.0}",11.003354503146747,2.9007956762706617,"[15.1056, 8.9757, 8.9287]",50,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 1.0}",11.560463418630427,2.7655965461893235,"[15.1299, 11.1603, 8.3912]",100,temel
+vcpu_usage_percent_24h,Lasso,"{""alpha"": 1.0}",12.039898995745252,2.7790677470176637,"[15.1291, 12.5994, 8.3912]",157,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",10.97838373597988,3.65220333369469,"[16.1414, 8.5202, 8.2735]",25,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",10.994522403950036,3.85990253339107,"[16.4397, 8.6043, 7.9396]",50,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",8.901198239031991,3.4350326592493796,"[13.7491, 6.7472, 6.2073]",100,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",8.97944003409584,3.215993229077742,"[13.4979, 7.1691, 6.2713]",157,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",11.012648609227396,3.63860851646762,"[16.1564, 8.5654, 8.3161]",25,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",10.98342620173083,3.809888960133765,"[16.3619, 8.5721, 8.0163]",50,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",9.231432720934125,3.594846915717015,"[14.294, 7.1025, 6.2977]",100,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",9.315054042098973,3.4037184377983642,"[14.0906, 7.4505, 6.4041]",157,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",10.975548180022344,3.870527553065802,"[16.4488, 8.1751, 8.3028]",25,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",10.70431114368077,3.796213806456686,"[16.0682, 8.2179, 7.8268]",50,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",8.627359896774944,3.3684752724332796,"[13.391, 6.2732, 6.2179]",100,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",8.865805758329982,3.3742507139385505,"[13.6263, 6.7715, 6.1997]",157,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",10.918078677186179,3.7524644563724547,"[16.2247, 8.306, 8.2236]",25,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",10.808792335454408,3.875021336148853,"[16.2816, 8.3174, 7.8274]",50,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",8.904430762409271,3.704458235357975,"[14.1406, 6.4315, 6.1411]",100,temel
+vcpu_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",9.035047087451227,3.5122554214510675,"[13.988, 6.8822, 6.2349]",157,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",10.77576319036183,3.705832442942637,"[16.0127, 7.9816, 8.333]",25,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",10.117741231842059,3.4023887779543336,"[14.9264, 7.5659, 7.8609]",50,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",9.765583613717943,5.380723339244224,"[17.3496, 5.4349, 6.5122]",100,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",8.629630257520914,3.0149331760167386,"[12.8879, 6.3131, 6.6879]",157,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",10.550743807856374,3.136104440940505,"[14.9413, 7.8121, 8.8989]",25,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",10.211234933342212,2.9629977435806216,"[14.4014, 8.089, 8.1432]",50,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",8.65761798735145,4.400202922586907,"[14.8744, 5.3124, 5.786]",100,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",8.889523695747934,4.122494747402652,"[14.7175, 6.1118, 5.8393]",157,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",11.653757219031244,3.2682809162707,"[15.9188, 7.9786, 11.0638]",25,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",11.309980449883383,1.4732650214139607,"[13.3835, 10.0966, 10.4499]",50,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",10.250230479129002,5.779126721940336,"[18.266, 4.861, 7.6237]",100,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",9.177075710902907,3.8636036674861494,"[14.6073, 5.9371, 6.9868]",157,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",11.402967984893396,3.854095242444534,"[16.7084, 7.6683, 9.8322]",25,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",10.613316470876825,2.733786624287858,"[14.4228, 8.1374, 9.2798]",50,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",8.44553516017677,4.086247122443385,"[14.2128, 5.2448, 5.879]",100,temel
+vcpu_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",9.061306429732118,4.156937787838351,"[14.9186, 6.5672, 5.698]",157,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",10.991661828123618,4.2619794439506835,"[16.9871, 7.4577, 8.5302]",25,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",10.90170129245312,4.31395853121082,"[16.9819, 7.4275, 8.2956]",50,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",8.056594058851115,3.2863984122452408,"[12.6529, 5.1618, 6.355]",100,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",8.185491992559859,3.0108715110057087,"[12.4323, 5.7945, 6.3297]",157,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",11.255921053879796,4.31953587216944,"[17.3307, 7.6612, 8.7759]",25,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",10.987408172887035,4.244148967573261,"[16.9673, 7.5501, 8.4449]",50,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",7.820440753773781,3.3647922640183103,"[12.5627, 5.1083, 5.7903]",100,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",7.788579924075759,2.7810398641167247,"[11.7197, 5.9283, 5.7178]",157,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",12.208637479059469,4.3338741684453685,"[18.2163, 8.1536, 10.256]",25,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",11.183602435580033,4.257782573309636,"[17.1157, 7.3228, 9.1123]",50,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",8.215264124555032,3.5497182449215665,"[13.2279, 5.4727, 5.9452]",100,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",8.450840085589409,2.7471877961307167,"[12.307, 6.1129, 6.9326]",157,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",11.667340202581672,4.274295746730698,"[17.6692, 8.0436, 9.2893]",25,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",11.359726195583216,4.261569675828231,"[17.2887, 7.4587, 9.3318]",50,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",8.0461977018234,3.000525064033079,"[12.2873, 5.8047, 6.0466]",100,temel
+vcpu_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",7.738755909929236,2.409914654818691,"[11.1386, 6.2444, 5.8333]",157,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",11.069054525539906,4.596386238107992,"[17.5691, 7.7709, 7.8672]",25,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",10.86279369755008,4.660877111579997,"[17.4543, 7.5704, 7.5637]",50,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",8.81452324818539,4.006426907346716,"[14.4194, 5.2938, 6.7304]",100,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",8.350445472285672,3.1503818590483497,"[12.7519, 5.5515, 6.7479]",157,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",10.793769037278125,3.9971586175380907,"[16.4308, 7.6099, 8.3406]",25,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",10.402802155016051,3.8450753034440637,"[15.8396, 7.5946, 7.7742]",50,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",8.827780108218272,4.343445759826197,"[14.946, 5.2956, 6.2417]",100,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",8.88825412891903,3.6430226092144173,"[14.0308, 6.0469, 6.587]",157,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",12.782139580211185,4.844120859240686,"[19.487, 8.2122, 10.6473]",25,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",11.676906510383182,3.8215542588892006,"[16.9836, 8.137, 9.9102]",50,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",9.574432857385883,4.462608623143379,"[15.8097, 5.6123, 7.3013]",100,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",9.597054513679204,3.858982701600035,"[14.8037, 5.5776, 8.4098]",157,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",12.35144568031001,4.697054217601475,"[18.8747, 8.0039, 10.1757]",25,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",11.101740859234235,3.5618312573389237,"[15.9376, 7.4627, 9.9049]",50,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",9.122208766059062,4.574663392875154,"[15.5612, 5.3584, 6.4471]",100,temel
+vcpu_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",9.637595464385091,4.4088826120287505,"[15.8653, 6.2614, 6.7861]",157,temel
+memory_usage_percent_24h,Linear Regression,{},10.362138760751716,9.768099568036273,"[24.1408, 4.3303, 2.6153]",25,temel
+memory_usage_percent_24h,Linear Regression,{},14.305735595055156,8.015012447048214,"[21.4768, 18.3223, 3.1181]",50,temel
+memory_usage_percent_24h,Linear Regression,{},11.80281801060543,5.21067925619517,"[10.4824, 18.7415, 6.1846]",100,temel
+memory_usage_percent_24h,Linear Regression,{},12.645609432114826,3.521148956744205,"[10.6972, 17.5885, 9.6511]",157,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.001}",9.444683150055285,8.765946692856643,"[21.8181, 3.9185, 2.5975]",25,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.001}",16.12685323368653,9.868354131155069,"[26.8099, 18.5624, 3.0084]",50,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.001}",10.551922034468463,5.773936546532592,"[8.0453, 18.5354, 5.0751]",100,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.001}",8.725338867311441,5.439517051115639,"[4.426, 16.3994, 5.3506]",157,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.01}",7.903750231716017,8.030614496402402,"[19.2524, 1.8518, 2.6071]",25,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.01}",7.912190271147645,4.604250114334671,"[7.581, 13.7095, 2.4461]",50,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.01}",9.543356772546895,5.021673092513203,"[13.3091, 12.8749, 2.4461]",100,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.01}",8.411827725771028,4.269362984690136,"[10.5939, 12.1963, 2.4453]",157,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.03}",7.742097429561812,7.77113297039106,"[18.7226, 1.8549, 2.6488]",25,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.03}",7.660866741630495,6.426299662182287,"[16.7187, 3.7745, 2.4894]",50,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.03}",9.252009279033851,7.498523814070071,"[19.7086, 5.5521, 2.4953]",100,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.03}",9.021873902505883,6.145019409981025,"[17.2369, 7.3695, 2.4593]",157,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.1}",6.473521170464346,5.939929251215569,"[14.8594, 1.8535, 2.7077]",25,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.1}",6.512814161687565,5.997257095937806,"[14.9815, 1.8763, 2.6806]",50,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.1}",6.740004579286306,4.471415344313003,"[12.9386, 4.7239, 2.5575]",100,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.1}",7.472910643785944,4.513828165617823,"[13.4418, 6.4483, 2.5286]",157,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.3}",6.128898885950499,5.161450696892879,"[13.4048, 1.9845, 2.9973]",25,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.3}",6.209251375486162,5.035077335687335,"[13.3197, 2.3242, 2.9838]",50,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.3}",6.126029829547911,3.8984080543214263,"[11.6011, 3.9489, 2.8281]",100,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 0.3}",6.155008519621234,3.8908224815813894,"[11.6148, 4.0177, 2.8326]",157,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 1.0}",4.88583055065725,3.2717840364156623,"[9.4639, 2.0155, 3.1781]",25,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 1.0}",4.8858279652358965,3.271786304574554,"[9.4639, 2.0155, 3.1781]",50,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 1.0}",4.885827981383964,3.271786290408041,"[9.4639, 2.0155, 3.1781]",100,temel
+memory_usage_percent_24h,Lasso,"{""alpha"": 1.0}",4.885827935913856,3.2717863302984393,"[9.4639, 2.0155, 3.1781]",157,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",8.464324920346202,4.149392510313655,"[13.0928, 3.0261, 9.2741]",25,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",7.975129947393043,4.250710583552773,"[13.2591, 2.8507, 7.8155]",50,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",7.534323005910614,3.8789487438608874,"[12.8336, 3.6568, 6.1126]",100,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",7.408009348980595,3.957138663521029,"[12.8276, 3.4902, 5.9062]",157,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",7.462234122886577,4.072374755272081,"[12.8188, 2.9518, 6.6161]",25,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",7.212881870360937,4.2210387028265055,"[12.9235, 2.8518, 5.8634]",50,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",7.014825785152649,4.07226134265922,"[12.7655, 3.8712, 4.4078]",100,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",6.979094219752248,4.078652976987399,"[12.7346, 3.7715, 4.4312]",157,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",8.428161784184732,4.199907801609332,"[13.0494, 2.8862, 9.3489]",25,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",7.913081946312748,4.1991721249338125,"[12.9914, 2.7079, 8.0399]",50,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",7.623390150455754,3.8072841572873126,"[12.8342, 3.8439, 6.192]",100,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",7.466956852983954,3.8537391068448326,"[12.7576, 3.6886, 5.9547]",157,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",7.575916444712015,4.059281268003664,"[12.869, 3.0047, 6.854]",25,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",7.203372571322654,4.221933328386387,"[12.9314, 2.8801, 5.7986]",50,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",7.094312558960645,4.0765204964398984,"[12.8479, 3.9026, 4.5324]",100,temel
+memory_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",7.082329004578104,3.962319608022625,"[12.654, 3.7794, 4.8136]",157,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",8.15822018352148,4.529307581911567,"[13.5962, 2.5079, 8.3706]",25,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",7.808615345383579,4.5129144443291205,"[13.5802, 2.5635, 7.2821]",50,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",6.9552258117175825,4.423271295104845,"[13.1983, 3.4929, 4.1745]",100,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",7.172744578366412,4.548966453153566,"[13.5613, 3.3235, 4.6334]",157,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",8.160651649024649,4.173570112626828,"[12.6453, 2.5951, 9.2416]",25,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",8.243373443721511,3.910506920315639,"[12.6339, 3.136, 8.9602]",50,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",6.967916212965609,3.6321381127545354,"[12.1027, 4.518, 4.283]",100,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",7.168643659065952,3.7831133414570566,"[12.4893, 4.9938, 4.0228]",157,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",8.38987952556711,4.679458561224858,"[13.828, 2.4049, 8.9366]",25,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",7.63767828795087,4.520825301482909,"[13.4512, 2.4269, 7.0349]",50,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",6.7645373742089605,4.390143239041448,"[12.8767, 2.7644, 4.6525]",100,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",7.406677510986391,4.432896385959881,"[13.6028, 3.4829, 5.1343]",157,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",8.345787569158723,4.132223688163583,"[12.3512, 2.6579, 10.0283]",25,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",8.255757007628574,4.010013725255829,"[13.1073, 3.2869, 8.3731]",50,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",7.076406692703098,3.559473705042925,"[12.1057, 4.3767, 4.7468]",100,temel
+memory_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",7.405531895840402,3.9340319763190865,"[12.9684, 4.55, 4.6981]",157,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",7.8805865198686424,4.400384013009952,"[13.332, 2.5556, 7.7541]",25,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",7.2994604672254155,4.42924834340226,"[13.2387, 2.6061, 6.0536]",50,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",7.599927038189512,3.9285986715513523,"[13.1513, 4.63, 5.0185]",100,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",7.3937193506666885,3.829183687664267,"[12.8088, 4.6443, 4.728]",157,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",7.993097198964932,4.459050353990457,"[13.5355, 2.6169, 7.827]",25,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",7.387930109023572,4.634239910031239,"[13.7281, 2.7805, 5.6552]",50,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",7.800778245233926,3.6962858517891117,"[13.0045, 5.6287, 4.7692]",100,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",7.587034558030642,3.733074464282848,"[12.8572, 5.2217, 4.6822]",157,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",8.064246897845786,4.452926861222066,"[13.3438, 2.4517, 8.3972]",25,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",7.2743048608377405,4.4439612506449695,"[13.2252, 2.5487, 6.049]",50,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",7.9410098547023145,3.7852091867844084,"[13.2819, 5.583, 4.9581]",100,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",7.380975791147722,3.9060394575838786,"[12.9048, 4.586, 4.6522]",157,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",7.948500086370302,4.310516150899193,"[12.949, 2.4288, 8.4677]",25,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",7.182892076967767,4.384567326529229,"[13.0839, 2.583, 5.8818]",50,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",7.732738235545199,3.8014945366748134,"[13.0796, 5.5447, 4.5739]",100,temel
+memory_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",7.775283045651293,3.6785699246215726,"[12.9653, 5.4898, 4.8708]",157,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",8.052120895167821,4.53727986335529,"[13.6399, 2.5265, 7.99]",25,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",7.792270787885914,4.283493564245881,"[13.551, 3.2849, 6.5409]",50,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",7.562438528219297,4.1096360593956245,"[13.3566, 4.2725, 5.0582]",100,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",6.921321397050332,4.170894727601725,"[12.7771, 3.3793, 4.6076]",157,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",7.700076591521335,4.231700530511525,"[12.8239, 2.4604, 7.8159]",25,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",7.725157610402601,4.466335389449643,"[13.738, 3.0435, 6.3939]",50,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",7.32127281810772,4.242976269583874,"[13.2647, 3.6347, 5.0644]",100,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",7.383184679286416,4.174754947593243,"[13.1499, 3.4036, 5.5961]",157,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",7.8841313120749605,4.453548081987188,"[13.3242, 2.4153, 7.9129]",25,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",7.705462643171882,4.8010535026521515,"[14.0984, 2.5284, 6.4896]",50,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",7.880144608312585,3.5043362264587277,"[12.8085, 4.9646, 5.8673]",100,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",7.275319609469888,4.346078686261473,"[13.3128, 3.2596, 5.2535]",157,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",8.011361583953038,4.307852904149138,"[13.2094, 2.6606, 8.1641]",25,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",7.376539358755454,4.002135187857267,"[12.6469, 2.9544, 6.5283]",50,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",7.516248296869875,3.8652625572901953,"[12.7091, 3.4414, 6.3982]",100,temel
+memory_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",7.590578700585328,3.832274996723923,"[12.7442, 3.5612, 6.4663]",157,temel
+disk_usage_percent_24h,Linear Regression,{},3.253030060858395,0.7698645155635858,"[2.9468, 2.5013, 4.311]",25,temel
+disk_usage_percent_24h,Linear Regression,{},3.6062660882323847,0.8077779268356043,"[3.956, 2.4896, 4.3732]",50,temel
+disk_usage_percent_24h,Linear Regression,{},4.470032265854946,2.4724582095991914,"[7.9569, 2.5009, 2.9523]",100,temel
+disk_usage_percent_24h,Linear Regression,{},7.017778692902511,5.313007439304157,"[14.4695, 2.4578, 4.126]",157,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.001}",2.3499353006059454,1.2685563960358686,"[0.7411, 2.4669, 3.8418]",25,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.001}",2.4657226515583788,1.2538011742621922,"[0.9195, 2.4872, 3.9905]",50,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.001}",3.0510684805599895,0.509334597256671,"[3.7343, 2.5118, 2.9071]",100,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.001}",2.6405009147163025,0.20928112813945288,"[2.9282, 2.4365, 2.5569]",157,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.01}",1.7262533424422106,0.7014419258800652,"[0.8812, 2.5987, 1.6988]",25,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.01}",1.7647093308544246,0.7301140469004633,"[0.8828, 2.6707, 1.7406]",50,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.01}",1.7701064024641553,0.7238360739650523,"[0.8545, 2.6244, 1.8314]",100,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.01}",1.6797927143080964,0.6430193084669846,"[0.8323, 2.389, 1.8181]",157,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.03}",1.7940675015538599,0.6466626189461282,"[1.0559, 2.6307, 1.6955]",25,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.03}",1.7797073671602428,0.6681849758423176,"[1.0074, 2.6374, 1.6943]",50,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.03}",1.7766497361829512,0.6685338857430233,"[1.0074, 2.6373, 1.6853]",100,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.03}",1.5824715138960952,0.7241750618162441,"[0.6528, 2.4193, 1.6753]",157,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.1}",1.868517563920288,0.48266674320917935,"[1.3838, 2.5271, 1.6947]",25,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.1}",1.868517563920288,0.48266674320917935,"[1.3838, 2.5271, 1.6947]",50,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.1}",1.868517563920288,0.48266674320917935,"[1.3838, 2.5271, 1.6947]",100,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.1}",1.8652602546020944,0.4838603403611823,"[1.3838, 2.5271, 1.6849]",157,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.3}",1.9809999637719378,0.29973596322700835,"[1.8328, 2.399, 1.7112]",25,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.3}",1.9809999637719378,0.29973596322700835,"[1.8328, 2.399, 1.7112]",50,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.3}",1.9809999637719378,0.29973596322700835,"[1.8328, 2.399, 1.7112]",100,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 0.3}",1.9809999637719378,0.29973596322700835,"[1.8328, 2.399, 1.7112]",157,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 1.0}",3.00944719385312,1.2181526855854252,"[4.7166, 2.3563, 1.9554]",25,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 1.0}",3.00944719385312,1.2181526855854252,"[4.7166, 2.3563, 1.9554]",50,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 1.0}",3.00944719385312,1.2181526855854252,"[4.7166, 2.3563, 1.9554]",100,temel
+disk_usage_percent_24h,Lasso,"{""alpha"": 1.0}",3.00944719385312,1.2181526855854252,"[4.7166, 2.3563, 1.9554]",157,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",5.09926180699518,2.1409624421951694,"[7.9459, 2.7827, 4.5692]",25,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",5.407961354407352,2.0899695727819743,"[7.8521, 2.7466, 5.6251]",50,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",5.6928080378700985,2.168616077856854,"[7.9692, 2.7748, 6.3344]",100,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",5.633660812183083,2.09587904642454,"[7.8744, 2.833, 6.1936]",157,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",4.546774078078257,2.4128883102449112,"[7.9582, 2.771, 2.9112]",25,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",4.724784677307992,2.22864680362152,"[7.8364, 2.7345, 3.6035]",50,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",4.952592317747111,2.2044620343757906,"[7.9734, 2.7748, 4.1095]",100,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",4.914363633000697,2.1346580987968067,"[7.8508, 2.8392, 4.0531]",157,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",4.941819952481865,2.205353304443222,"[7.9701, 2.7817, 4.0737]",25,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",5.326261927002023,2.082938079850803,"[7.8509, 2.7496, 5.3782]",50,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",5.831748529664019,2.201495927459207,"[7.9637, 2.8008, 6.7307]",100,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",5.709983496277412,2.1327503446855625,"[7.9095, 2.8229, 6.3976]",157,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",4.537890454784616,2.406678162447706,"[7.9413, 2.8102, 2.8622]",25,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",4.696123264549158,2.228344717464979,"[7.8137, 2.7391, 3.5356]",50,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",5.061611108342738,2.1628736225835907,"[7.9673, 2.7812, 4.4364]",100,temel
+disk_usage_percent_24h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",4.910534941828569,2.1589389033739255,"[7.8905, 2.8448, 3.9964]",157,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",4.988336125910949,1.7730717801554563,"[7.4954, 3.695, 3.7746]",25,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",5.505498015166281,1.6404794086429617,"[7.5216, 3.5033, 5.4916]",50,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",5.505919194931792,1.56952831935269,"[7.426, 3.5815, 5.5102]",100,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",5.642481399774155,1.7190834607328114,"[7.7811, 3.5719, 5.5745]",157,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",5.53690939929307,1.6838103118177965,"[7.4739, 3.3689, 5.768]",25,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",6.101305526642381,1.947614308318833,"[7.5453, 3.3481, 7.4105]",50,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",6.244764185649141,2.106515506881104,"[7.3452, 3.2971, 8.0921]",100,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",6.282421601777244,2.0735670216330595,"[7.6853, 3.3509, 7.8111]",157,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",5.110497605508363,1.7582031272977976,"[7.5883, 3.6915, 4.0517]",25,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",5.484076420324548,1.7704617144372574,"[7.6538, 3.317, 5.4814]",50,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",5.834016082622178,1.3526939764449954,"[7.4106, 4.1074, 5.984]",100,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",6.032067915602134,1.7106047793241244,"[7.6269, 3.6593, 6.8099]",157,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",5.641954928063234,1.710205949778592,"[7.6458, 3.4671, 5.8129]",25,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",6.1272702869239675,1.8478149115452311,"[7.6742, 3.5298, 7.1778]",50,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",6.043958933249512,1.917847577649574,"[7.3115, 3.3336, 7.4868]",100,temel
+disk_usage_percent_24h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",6.48525789790263,2.203213472571496,"[7.8267, 3.379, 8.2501]",157,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",4.362399324505449,2.0944221199345376,"[7.1929, 3.7027, 2.1915]",25,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",4.400413829729089,2.0527020854113336,"[7.2464, 3.473, 2.4818]",50,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",4.399796715973927,2.200139349301717,"[7.4404, 3.4515, 2.3076]",100,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",4.352493447003213,2.1403914823591794,"[7.3473, 3.2363, 2.4739]",157,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",4.3662327056779064,2.112340048848728,"[7.2661, 3.5376, 2.295]",25,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",4.411521579304018,2.0647994805509056,"[7.2703, 3.4977, 2.4666]",50,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",4.4997588848217065,2.1199390164605374,"[7.4498, 3.4876, 2.5619]",100,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",4.492118573267346,2.0650388196021985,"[7.384, 3.399, 2.6934]",157,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",4.512657942468291,1.9907596030079444,"[7.2335, 3.7787, 2.5257]",25,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",4.351275081520071,2.0584338015048558,"[7.2182, 3.3553, 2.4804]",50,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",4.489559076672891,2.1312851943559727,"[7.4333, 3.5785, 2.4569]",100,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",4.34550907024971,2.0671133202484486,"[7.2364, 3.2759, 2.5242]",157,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",4.368609665721877,2.0278784678870037,"[7.1727, 3.4875, 2.4457]",25,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",4.315763276297589,1.9473497691683044,"[7.0293, 3.3659, 2.552]",50,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",4.474708616510667,2.226148440032212,"[7.542, 3.5552, 2.3269]",100,temel
+disk_usage_percent_24h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",4.491044538592478,1.9945118426092074,"[7.2902, 3.3926, 2.7903]",157,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",5.616583440563176,1.9375561743117884,"[8.0043, 3.2586, 5.5868]",25,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",5.458260663979356,1.9578009434615122,"[7.9997, 3.2361, 5.139]",50,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",5.512224144721759,2.0922430499664504,"[8.0442, 2.9204, 5.5721]",100,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",5.529858886371862,1.990489263806303,"[7.8491, 2.9886, 5.7519]",157,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",5.453464016331677,2.264560870508813,"[8.5308, 3.1467, 4.683]",25,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",5.748815895424696,2.073062819817369,"[8.4728, 3.4481, 5.3256]",50,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",5.707222593027677,2.077710666112666,"[8.2117, 3.1242, 5.7858]",100,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",5.505988118182549,1.9426939812457604,"[8.0553, 3.3442, 5.1185]",157,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",6.00604960568177,2.0515736658839674,"[8.1642, 3.2476, 6.6063]",25,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",5.5419089946032,1.9410916740425477,"[8.0557, 3.3298, 5.2402]",50,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",5.739159484612755,2.1863922931124966,"[8.3079, 2.9643, 5.9452]",100,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",5.634442958765476,2.004707673025255,"[7.8932, 3.0212, 5.989]",157,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",5.7712373996634305,2.2698554243192466,"[8.7442, 3.2361, 5.3334]",25,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",5.739966975823002,1.898440391748977,"[8.2723, 3.7014, 5.2463]",50,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",5.817646633215687,2.1293541993476848,"[8.3955, 3.1806, 5.8769]",100,temel
+disk_usage_percent_24h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",5.595814390480075,1.961008203921994,"[8.2547, 3.5836, 4.9492]",157,temel
+vcpu_usage_percent_72h,Linear Regression,{},71.33848890133851,78.24240450820402,"[181.8183, 21.4343, 10.7629]",25,temel
+vcpu_usage_percent_72h,Linear Regression,{},58.84758341648813,37.7484718509011,"[112.1919, 33.9671, 30.3837]",50,temel
+vcpu_usage_percent_72h,Linear Regression,{},35.81637149735088,17.212609108575514,"[57.8221, 33.8259, 15.8012]",100,temel
+vcpu_usage_percent_72h,Linear Regression,{},56.55061634325639,16.482888055067622,"[70.4789, 33.3991, 65.7739]",157,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.001}",70.91602649421024,77.75062947034495,"[180.7043, 21.2795, 10.7643]",25,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.001}",58.04288842807788,37.34467869760486,"[110.8361, 32.9084, 30.3841]",50,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.001}",30.32198548030682,10.998843279233647,"[42.6186, 32.4233, 15.924]",100,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.001}",42.38133993994737,26.477444045092582,"[78.4519, 33.0506, 15.6415]",157,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.01}",61.18887547092976,63.9764990419904,"[151.4654, 21.256, 10.8452]",25,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.01}",52.65755869109256,34.87293945562153,"[101.9595, 26.9237, 29.0895]",50,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.01}",32.20544549805689,16.364364881167546,"[54.8045, 25.2246, 16.5872]",100,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.01}",66.19869269758233,67.92442307626668,"[161.7436, 27.0269, 9.8256]",157,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.03}",39.54411365119805,33.75916051583795,"[86.9679, 20.6032, 11.0613]",25,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.03}",33.97721272745788,17.460570173433513,"[58.5645, 19.7075, 23.6596]",50,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.03}",21.554822886553705,3.1262929550350846,"[25.4749, 21.3654, 17.8241]",100,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.03}",20.53298438345029,8.568578339086153,"[30.4502, 21.6049, 9.5439]",157,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.1}",14.857940446084166,4.648939069393078,"[11.9978, 21.4148, 11.1613]",25,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.1}",12.78592570407635,0.7978246785153487,"[12.5547, 13.8579, 11.9451]",50,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.1}",13.597523282782584,4.067698034208581,"[9.7189, 19.216, 11.8576]",100,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.1}",12.720262613661525,3.6960317668037477,"[11.5375, 17.7209, 8.9024]",157,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.3}",14.525710716246799,2.442017845645655,"[15.6784, 16.7687, 11.13]",25,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.3}",11.17144822174373,1.8717627483160009,"[10.2297, 13.7848, 9.4999]",50,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.3}",14.232370856484046,3.9861071080120802,"[15.4825, 18.3677, 8.8469]",100,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 0.3}",13.396179509707418,3.392524609398429,"[14.3585, 16.9856, 8.8445]",157,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 1.0}",13.701274516245606,1.8982690397571198,"[15.8696, 13.9878, 11.2464]",25,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 1.0}",11.462968530759525,1.3826948576725175,"[11.9168, 12.8833, 9.5889]",50,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 1.0}",11.770570466238405,1.6820364833134125,"[11.6235, 13.9002, 9.788]",100,temel
+vcpu_usage_percent_72h,Lasso,"{""alpha"": 1.0}",11.770626869565847,1.6821078964923475,"[11.6235, 13.9004, 9.788]",157,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",12.031291936494283,3.3360237804096577,"[16.7216, 10.1273, 9.245]",25,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",11.351683046732669,2.972471624380473,"[15.5482, 9.4669, 9.04]",50,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",11.348044454693932,2.5910823484829213,"[15.0123, 9.5344, 9.4974]",100,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",10.228921890854892,2.7653296689193403,"[14.1392, 8.2206, 8.3269]",157,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",12.04866337752945,3.2806633180270564,"[16.6485, 10.2732, 9.2243]",25,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",11.477058902505993,3.10814325657183,"[15.8648, 9.5102, 9.0561]",50,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",11.204988466603522,2.5735487841268703,"[14.8435, 9.309, 9.4625]",100,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",10.286120442498918,2.9322143992847023,"[14.4064, 7.8203, 8.6317]",157,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",11.889359983684514,3.337289224000086,"[16.5895, 9.9105, 9.1681]",25,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",11.404532055844653,2.9961128309009597,"[15.6327, 9.5294, 9.0515]",50,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",11.542439094007108,2.5392893315424403,"[15.1333, 9.7092, 9.7848]",100,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",10.449904361609635,2.9233637100429886,"[14.5815, 8.2567, 8.5115]",157,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",11.997574742175205,3.194424693926883,"[16.4827, 10.2231, 9.2869]",25,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",11.453501862586686,3.1006133754254077,"[15.8339, 9.4365, 9.0901]",50,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",11.225963261444646,2.497589065904945,"[14.7578, 9.4227, 9.4973]",100,temel
+vcpu_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",10.20305249470391,2.9478085837379093,"[14.3515, 7.772, 8.4857]",157,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",12.295008254793219,3.5625384369201196,"[17.3185, 10.1167, 9.4498]",25,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",11.27083373771633,2.3282483330730384,"[14.5579, 9.4613, 9.7933]",50,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",10.33616443448161,1.8528306248705355,"[12.9241, 9.3978, 8.6866]",100,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",9.649822595529805,3.3361358330487256,"[14.0154, 5.9175, 9.0166]",157,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",12.009851708189167,3.4733136077620723,"[16.9217, 9.5929, 9.515]",25,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",11.357019749739754,2.0922204738484864,"[14.3134, 9.9834, 9.7743]",50,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",11.373234100209288,2.409727858077916,"[14.7777, 9.8027, 9.5393]",100,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",10.105346993960055,2.914728328160803,"[14.1941, 8.5141, 7.6079]",157,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",12.93884523340428,3.775175616513948,"[18.2656, 9.9633, 10.5876]",25,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",12.383739233168676,1.9703692200554173,"[15.142, 10.6619, 11.3473]",50,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",12.37851661348409,2.883955816830843,"[16.3004, 9.4481, 11.3871]",100,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",9.692259337630526,3.0277312275979438,"[13.4689, 6.0566, 9.5513]",157,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",11.637017839724782,2.613420981458572,"[15.333, 9.7897, 9.7884]",25,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",11.56372395134204,1.3498579979598055,"[13.438, 10.9406, 10.3126]",50,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",12.02258718299656,3.055188229276385,"[16.3319, 9.5968, 10.139]",100,temel
+vcpu_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",10.345251137290662,2.9843522037195602,"[14.5204, 8.7923, 7.723]",157,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",12.607660357573153,4.261834897742066,"[18.6334, 9.7083, 9.4813]",25,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",11.531799190863447,2.4266856218812682,"[14.932, 9.4289, 10.2345]",50,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",10.406556733814272,1.5715723016134417,"[12.6239, 9.4297, 9.1661]",100,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",9.205005766708666,2.6063251561568985,"[12.7486, 6.5549, 8.3115]",157,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",12.71562476667134,4.397266096487064,"[18.9279, 9.8542, 9.3648]",25,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",11.199217990645849,2.6182027453834187,"[14.8917, 9.1153, 9.5906]",50,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",10.545588441444309,1.9192571077035459,"[13.2552, 9.3281, 9.0535]",100,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",8.651208201510043,2.3695005718177273,"[11.9155, 6.3633, 7.6748]",157,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",14.057156452196933,5.833367321387381,"[22.3066, 9.881, 9.9839]",25,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",11.279846941185667,1.775471252341029,"[13.7741, 9.7826, 10.2828]",50,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",10.922082350985614,1.8978257408350887,"[13.5335, 9.0797, 10.153]",100,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",9.524207784942787,2.7088890611553365,"[13.0856, 6.5211, 8.9659]",157,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",13.915825730261682,5.566032435055587,"[21.7823, 10.2288, 9.7364]",25,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",12.304036787795981,3.0421517201343526,"[16.3984, 9.1126, 11.4012]",50,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",10.96235782162721,1.8237239525639113,"[13.517, 9.3779, 9.9922]",100,temel
+vcpu_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",9.536784802209764,2.4230838518414655,"[12.62, 6.7001, 9.2903]",157,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",11.327731278070999,3.6258746068386953,"[16.4411, 9.1036, 8.4385]",25,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",11.199191515386337,2.9387654943576993,"[15.3508, 8.9573, 9.2894]",50,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",10.013341240313968,2.166036833700705,"[13.0608, 8.7589, 8.2203]",100,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",8.729755315649916,3.5107354321662445,"[13.5965, 5.4455, 7.1473]",157,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",11.12706278342514,3.641818538571604,"[16.2488, 9.0355, 8.0969]",25,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",10.878637034015378,2.647710014811613,"[14.6161, 8.8125, 9.2072]",50,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",10.660018839981195,2.663250654443487,"[14.4174, 9.0068, 8.5558]",100,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",9.253429339152005,3.678605919058047,"[14.3456, 5.7849, 7.6298]",157,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",12.371289447935226,4.0502573482827255,"[18.0973, 9.6366, 9.3799]",25,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",11.959839018142391,2.5313602563193442,"[15.4344, 9.4762, 10.9689]",50,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",11.3940368270329,1.8073124837971664,"[13.7756, 9.3998, 11.0067]",100,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",9.610455531846485,4.3033109982641715,"[15.4898, 5.3097, 8.0318]",157,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",12.002074867188796,3.927869013810176,"[17.5439, 9.5598, 8.9025]",25,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",11.778531869290047,2.8199513581520876,"[15.6076, 8.8987, 10.8293]",50,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",10.901276341480903,2.6950544034788413,"[14.7126, 9.0144, 8.9768]",100,temel
+vcpu_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",9.873643346233164,4.252378048060949,"[15.7289, 5.7582, 8.1338]",157,temel
+memory_usage_percent_72h,Linear Regression,{},9.079891996754803,6.363924143204165,"[18.0788, 4.6964, 4.4644]",25,temel
+memory_usage_percent_72h,Linear Regression,{},20.317941512254805,15.854782332351059,"[14.1172, 42.0791, 4.7576]",50,temel
+memory_usage_percent_72h,Linear Regression,{},24.33067721478757,12.441964827481353,"[24.58, 39.4427, 8.9693]",100,temel
+memory_usage_percent_72h,Linear Regression,{},32.487837033576646,9.644885188569443,"[19.1061, 36.891, 41.4663]",157,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.001}",13.324354980830165,12.735764928712756,"[31.3348, 4.1898, 4.4484]",25,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.001}",27.591241848440962,16.179223913662476,"[36.5249, 41.367, 4.8818]",50,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.001}",23.45335193398054,12.470676114000181,"[23.3711, 38.7677, 8.2213]",100,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.001}",30.679084734667004,16.871109284530625,"[47.4783, 36.9523, 7.6067]",157,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.01}",10.448566570773663,9.901655632351774,"[24.4106, 2.5404, 4.3947]",25,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.01}",21.643528942638866,12.35213865068023,"[25.4944, 34.4741, 4.962]",50,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.01}",16.88721093490959,12.104000412322398,"[11.5438, 33.6425, 5.4754]",100,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.01}",17.56735760382574,11.624444333198394,"[15.4231, 32.7548, 4.5241]",157,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.03}",8.199644260769459,6.750257363044284,"[17.6879, 2.5455, 4.3655]",25,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.03}",17.377460232266383,9.301154172461557,"[25.7867, 21.9325, 4.4132]",50,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.03}",11.439989161440339,6.495418575577814,"[9.8433, 20.0725, 4.4042]",100,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.03}",12.705232559766502,6.005525716027902,"[14.962, 18.6677, 4.486]",157,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.1}",7.491809708340715,5.701307402002649,"[15.4797, 2.5476, 4.4481]",25,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.1}",10.26797086791077,9.029364728027451,"[23.0119, 3.197, 4.5951]",50,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.1}",7.819467129866054,3.218920698160941,"[12.1266, 6.9422, 4.3896]",100,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.1}",7.838274573093987,3.2838070452081545,"[12.2692, 6.8271, 4.4186]",157,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.3}",6.585760548074326,4.086212944574006,"[12.2149, 2.6398, 4.9025]",25,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.3}",7.076483423111578,3.654441846792056,"[12.215, 4.0284, 4.9861]",50,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.3}",7.722290807779195,3.2571993605916654,"[12.2621, 6.128, 4.7767]",100,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 0.3}",7.719612922312888,3.2596246176575656,"[12.2621, 6.128, 4.7687]",157,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 1.0}",6.013687538308908,3.3118011512654197,"[10.4714, 2.5404, 5.0292]",25,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 1.0}",6.110119742066508,3.211971315907326,"[10.4714, 2.8297, 5.0292]",50,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 1.0}",6.101149028896131,3.221153379675655,"[10.4714, 2.8028, 5.0292]",100,temel
+memory_usage_percent_72h,Lasso,"{""alpha"": 1.0}",6.101149028896131,3.221153379675655,"[10.4714, 2.8028, 5.0292]",157,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",9.170043942231848,4.208077658337511,"[13.4388, 3.4447, 10.6267]",25,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",8.71664309979119,3.678198828840437,"[12.9469, 3.98, 9.2231]",50,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",8.60529187963523,3.7180810333901606,"[12.8473, 3.7935, 9.1751]",100,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",8.3060900050562,3.6852572120580023,"[12.5173, 3.5414, 8.8595]",157,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",9.29716173597791,4.2986475226829866,"[13.6184, 3.4335, 10.8396]",25,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",9.032852865919304,3.8678822738304355,"[13.303, 3.9372, 9.8584]",50,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",8.664846432619408,3.6504425416394595,"[12.8473, 3.9528, 9.1944]",100,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",8.45417352487082,3.6553385117459603,"[12.5156, 3.6538, 9.1931]",157,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",9.161280224628094,4.215654691422555,"[13.5758, 3.4839, 10.4242]",25,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",8.914221503134348,3.774657206442882,"[13.2203, 4.0289, 9.4934]",50,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",8.536256595529752,3.61510104339147,"[12.6543, 3.8533, 9.1012]",100,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",8.286067873616513,3.7122760303646807,"[12.5044, 3.4703, 8.8836]",157,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",9.297804037996494,4.296176825119617,"[13.6708, 3.4584, 10.7642]",25,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",8.962281236089192,3.801990628023605,"[13.2654, 4.0188, 9.6026]",50,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",8.76427888494153,3.7591915628100803,"[12.8794, 3.7918, 9.6216]",100,temel
+memory_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",8.451853489502232,3.6868609601665696,"[12.5773, 3.6278, 9.1504]",157,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",9.393779731299812,3.975566477433034,"[13.755, 4.1403, 10.286]",25,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",8.456555179949882,3.8069590532566644,"[13.2225, 3.9047, 8.2425]",50,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",7.861526890801135,3.2589268833176477,"[11.5021, 3.5937, 8.4888]",100,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",7.7957594251638325,3.5876673626878732,"[12.212, 3.4244, 7.7508]",157,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",8.840548466717811,3.6569609321236465,"[12.9849, 4.0891, 9.4476]",25,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",8.321481475354458,3.509446995855188,"[12.7167, 4.1275, 8.1202]",50,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",7.8900284196191395,3.3507312286681965,"[11.877, 3.6786, 8.1145]",100,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",7.782360104107224,3.690652663356797,"[12.2967, 3.2565, 7.7939]",157,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",9.380854782992483,3.966067961443799,"[13.7862, 4.1716, 10.1847]",25,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",8.325242029426322,3.790535436082497,"[12.4701, 3.3088, 9.1968]",50,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",8.372272243033025,2.9333851942689577,"[11.6514, 4.5321, 8.9334]",100,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",8.12840301115162,3.709475223845767,"[12.7157, 3.6307, 8.0389]",157,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",8.55969043793697,3.4774254466962513,"[12.6019, 4.1129, 8.9643]",25,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",8.294829027847738,3.626916878805772,"[12.6141, 3.7394, 8.531]",50,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",8.23144340716357,3.2025915763493074,"[12.3884, 4.5958, 7.7101]",100,temel
+memory_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",8.527285813865705,3.55366163391752,"[12.917, 4.2134, 8.4515]",157,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",9.412773730012598,4.000351142314295,"[13.2263, 3.887, 11.125]",25,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",8.644975812342343,3.6163646797533695,"[12.9197, 4.0761, 8.939]",50,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",8.668688141839047,3.336278338891795,"[12.1937, 4.1901, 9.6222]",100,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",8.187043408910496,3.257192371797425,"[11.7181, 3.8597, 8.9833]",157,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",9.398459598352721,3.875283400607898,"[13.0924, 4.0454, 11.0576]",25,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",8.590704899232216,3.4046311501341577,"[12.749, 4.4095, 8.6136]",50,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",8.435606041314372,3.295879966195222,"[12.0617, 4.0863, 9.1588]",100,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",7.89891396072155,3.1664586001854786,"[11.5449, 3.8243, 8.3276]",157,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",9.470417306404686,3.999505578849238,"[13.3126, 3.9546, 11.1441]",25,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",8.791696699976244,4.0189487259189365,"[13.1687, 3.4632, 9.7431]",50,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",8.293366533958364,3.5192411662001213,"[11.8472, 3.4989, 9.534]",100,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",8.553702027954877,3.2904741455739814,"[12.6327, 4.5745, 8.4539]",157,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",9.342629077753914,3.8762523180575608,"[13.1744, 4.0317, 10.8218]",25,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",8.463332374353508,3.2924272898447984,"[12.0207, 4.0829, 9.2863]",50,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",8.132821998642571,3.5976096287266928,"[12.0247, 3.3489, 9.0248]",100,temel
+memory_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",7.912472519177565,2.8909787155633433,"[11.4063, 4.3266, 8.0045]",157,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",9.163737607147057,4.084756252942124,"[13.6346, 3.7603, 10.0963]",25,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",8.954468769992632,3.8946625027899295,"[13.5153, 3.9998, 9.3484]",50,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",8.695445971188976,3.5153297127630028,"[12.5085, 4.0264, 9.5514]",100,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",8.149504885229303,4.100873253412355,"[12.6963, 2.7583, 8.9939]",157,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",8.9872309897199,3.989649733019667,"[13.1541, 3.6093, 10.1983]",25,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",8.920202202175249,3.712780756032231,"[13.7295, 4.6907, 8.3404]",50,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",8.221152404151502,3.8656393471037847,"[12.9634, 3.4946, 8.2055]",100,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",7.919340692552932,4.129869000629163,"[12.9784, 2.8623, 7.9173]",157,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",9.571243184173449,4.341690989175783,"[14.0607, 3.699, 10.9541]",25,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",8.978306418836786,4.125718556236723,"[13.1876, 3.3745, 10.3728]",50,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",8.591726419271788,4.17532364277549,"[13.4261, 3.2383, 9.1107]",100,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",8.141015976262343,4.107041337129771,"[13.1042, 3.0466, 8.2723]",157,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",9.244446397635327,4.566206115252758,"[14.4846, 3.3562, 9.8926]",25,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",8.598721592550282,3.8805241988934447,"[13.4472, 3.9481, 8.4009]",50,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",8.08201831121078,3.976800049147167,"[12.8934, 3.1544, 8.1983]",100,temel
+memory_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",8.014044257796435,4.2276234910091,"[13.0202, 2.6803, 8.3416]",157,temel
+disk_usage_percent_72h,Linear Regression,{},3.877268146973154,0.7782246922082422,"[3.8524, 4.8426, 2.9368]",25,temel
+disk_usage_percent_72h,Linear Regression,{},11.685444778637752,5.234172096084054,"[16.9197, 4.5355, 13.6011]",50,temel
+disk_usage_percent_72h,Linear Regression,{},12.659316989744156,7.7947250970555935,"[23.2116, 4.622, 10.1443]",100,temel
+disk_usage_percent_72h,Linear Regression,{},12.261998811822325,7.359303851534738,"[22.2166, 4.6545, 9.9148]",157,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.001}",3.4581845134835523,1.0213209104910592,"[2.5755, 4.8896, 2.9094]",25,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.001}",7.327799328159732,4.050970726665581,"[4.2691, 4.6621, 13.0522]",50,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.001}",5.651713964500858,2.6636613155326776,"[2.9382, 4.7456, 9.2713]",100,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.001}",6.246026643692699,2.2827397978032224,"[4.5839, 4.6803, 9.4738]",157,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.01}",3.116072951583518,1.4574564756830954,"[1.4976, 5.0306, 2.82]",25,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.01}",4.755601468978823,2.011450414812997,"[2.1582, 5.0499, 7.0587]",50,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.01}",4.7592597334510875,1.6809163325965106,"[2.5443, 5.1194, 6.6141]",100,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.01}",4.696653272696208,1.5157318542182963,"[2.7399, 4.917, 6.4331]",157,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.03}",3.097359571580641,1.4493905582011417,"[1.4905, 5.0029, 2.7988]",25,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.03}",3.2295875320897287,1.3798617086934115,"[1.6593, 5.018, 3.0114]",50,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.03}",3.335938712147364,1.3845557433017972,"[1.6593, 5.0501, 3.2984]",100,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.03}",3.283336763307883,1.334923802249078,"[1.6593, 4.9289, 3.2618]",157,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.1}",3.0943092897159743,1.3547042071916364,"[1.6054, 4.8829, 2.7946]",25,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.1}",3.094784618437464,1.3545992229903945,"[1.6054, 4.8829, 2.7961]",50,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.1}",3.0937719823283487,1.3548232722097788,"[1.6054, 4.8829, 2.793]",100,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.1}",3.0931184003113334,1.3549716323902856,"[1.6054, 4.8829, 2.7911]",157,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.3}",3.2131269407397807,0.975733488913776,"[2.2815, 4.5605, 2.7974]",25,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.3}",3.2131269407397807,0.975733488913776,"[2.2815, 4.5605, 2.7974]",50,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.3}",3.2131269407397807,0.975733488913776,"[2.2815, 4.5605, 2.7974]",100,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 0.3}",3.2131269407397807,0.975733488913776,"[2.2815, 4.5605, 2.7974]",157,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 1.0}",4.04357741451654,0.9364013825924732,"[5.2104, 4.0026, 2.9178]",25,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 1.0}",4.04357741451654,0.9364013825924732,"[5.2104, 4.0026, 2.9178]",50,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 1.0}",4.04357741451654,0.9364013825924732,"[5.2104, 4.0026, 2.9178]",100,temel
+disk_usage_percent_72h,Lasso,"{""alpha"": 1.0}",4.04357741451654,0.9364013825924732,"[5.2104, 4.0026, 2.9178]",157,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",5.470782941572303,1.8366165594987016,"[8.0407, 3.8596, 4.512]",25,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",5.725872728990172,1.699856223157277,"[7.9171, 3.774, 5.4865]",50,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",5.849610583961435,1.726126133491587,"[8.0093, 3.7844, 5.7552]",100,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 5}",5.878780244498909,1.6757609732545748,"[7.9549, 3.851, 5.8305]",157,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",5.411365459805652,1.8616330609048548,"[8.0289, 3.858, 4.3471]",25,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",5.70939901785497,1.7065903897530712,"[7.9189, 3.7636, 5.4457]",50,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",5.87667818722267,1.7134865794213348,"[7.9865, 3.7896, 5.8539]",100,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 8, ""min_samples_leaf"": 20}",5.745650012457826,1.700598917085543,"[7.9616, 3.8281, 5.4473]",157,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",5.384121852650871,1.870526031152212,"[8.0183, 3.8566, 4.2775]",25,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",5.858412739799413,1.7137339335336785,"[7.9274, 3.7308, 5.917]",50,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",5.775863942078431,1.7172068765780129,"[7.9915, 3.807, 5.5292]",100,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 5}",5.836396783149233,1.6844333137755225,"[7.9454, 3.8227, 5.7411]",157,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",5.317783251296982,1.9124115322680748,"[8.0195, 3.8601, 4.0737]",25,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",5.6108199405448245,1.7290287342765638,"[7.9212, 3.7622, 5.1491]",50,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",5.747795952924476,1.7197077740859454,"[7.9829, 3.7999, 5.4606]",100,temel
+disk_usage_percent_72h,Random Forest,"{""max_depth"": 16, ""min_samples_leaf"": 20}",5.867215694324776,1.6868984807621186,"[7.9625, 3.8318, 5.8074]",157,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",5.055532005697879,2.0791946761639455,"[7.9108, 4.2363, 3.0195]",25,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",5.003620623881423,2.151529918350114,"[7.9765, 4.0785, 2.9558]",50,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",4.939027045047433,2.028073915343169,"[7.7651, 3.9498, 3.1021]",100,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 3}",5.16279160078394,2.0829744925873097,"[8.0847, 4.0262, 3.3775]",157,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",5.005460370554391,2.0955197561967513,"[7.8754, 4.2104, 2.9306]",25,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",5.03575073183758,1.9463796755366425,"[7.7127, 4.2521, 3.1424]",50,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",4.952308377308052,1.9586589808176722,"[7.6213, 4.2597, 2.9759]",100,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 6}",5.115429718839631,2.039213412404076,"[7.934, 4.2346, 3.1777]",157,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",5.182272217072263,2.1742333750063394,"[8.155, 4.3765, 3.0154]",25,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",5.169785770669711,2.284122375424589,"[8.3384, 4.1293, 3.0416]",50,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",4.918244511218388,2.117067765514455,"[7.837, 4.0363, 2.8814]",100,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3}",5.303704178406683,1.8737877794890077,"[7.9522, 4.0558, 3.9032]",157,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",5.06848969533959,2.1422342768571614,"[8.0124, 4.2159, 2.9772]",25,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",5.1009067459258866,1.9699843619902035,"[7.8317, 4.2136, 3.2575]",50,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",4.8952922295587955,1.9440833984523558,"[7.5265, 4.2702, 2.8892]",100,temel
+disk_usage_percent_72h,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 6}",5.297136872579075,1.9713181570196976,"[8.0555, 4.2683, 3.5676]",157,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",5.209167604966392,2.0164380456634743,"[8.017, 4.2364, 3.374]",25,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",5.083366194059201,2.208097013434515,"[8.1329, 4.1406, 2.9766]",50,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",5.117773233453145,2.0796756819971205,"[8.0035, 4.1668, 3.183]",100,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 15}",5.0557945525620775,1.997265174485763,"[7.8351, 4.1023, 3.23]",157,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",5.183198326555191,1.8454504134792422,"[7.7281, 4.4118, 3.4097]",25,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",5.132451661577657,1.9911923469751833,"[7.8842, 4.2744, 3.2387]",50,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",5.181884731000465,1.896671542999549,"[7.8268, 4.2459, 3.4729]",100,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.03, ""num_leaves"": 31}",5.094387389703747,1.8131489095357693,"[7.6135, 4.2493, 3.4203]",157,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",5.145266043532574,1.9080903230401243,"[7.8007, 4.2332, 3.4019]",25,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",5.089400962274432,2.1757313909987177,"[8.0931, 4.1655, 3.0096]",50,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",5.228734735075945,2.2417071619071236,"[8.3438, 4.1815, 3.161]",100,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 15}",5.071284237369166,1.996032645381049,"[7.8356, 4.1843, 3.1939]",157,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",5.172233330104357,1.7777224059543801,"[7.6352, 4.3775, 3.504]",25,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",5.090636564612948,2.0227910663760675,"[7.8638, 4.3119, 3.0962]",50,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",5.156078730712356,1.9532756295992866,"[7.8621, 4.2839, 3.3223]",100,temel
+disk_usage_percent_72h,LightGBM,"{""learning_rate"": 0.1, ""num_leaves"": 31}",5.079730606944421,1.8601370106623032,"[7.6636, 4.2156, 3.3601]",157,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",5.243183776638643,2.091892938398005,"[8.1878, 4.0179, 3.5239]",25,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",5.405760714803599,1.9026079168446022,"[8.0957, 4.0054, 4.1162]",50,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",5.527771564557934,1.8398922035873504,"[8.069, 3.7729, 4.7414]",100,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 4}",5.624763625860619,1.762305893613616,"[8.0035, 3.7914, 5.0793]",157,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",5.290870258927483,2.284068403743377,"[8.5153, 3.8453, 3.512]",25,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",5.791758812282872,2.0153052637361992,"[8.6219, 4.0854, 4.668]",50,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",5.62618800176277,1.8418607431257723,"[8.1854, 3.9264, 4.7668]",100,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.03, ""depth"": 6}",5.502245216507227,2.0193345713528417,"[8.3566, 3.9959, 4.1543]",157,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",5.312044696146834,1.9359736477066662,"[8.0028, 4.4049, 3.5285]",25,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",5.441552799877236,1.8413016586386568,"[8.0144, 4.5029, 3.8073]",50,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",5.817546082310945,1.869585220936883,"[8.2967, 3.7822, 5.3737]",100,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 4}",5.621366373766381,1.919253630142153,"[8.263, 3.7604, 4.8407]",157,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",5.361415936313701,2.4869308639425642,"[8.8699, 3.82, 3.3943]",25,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",5.620692143960948,1.8976801586781569,"[8.3044, 4.2773, 4.2804]",50,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",5.604719019721993,1.9921299702961168,"[8.3505, 3.6855, 4.7782]",100,temel
+disk_usage_percent_72h,CatBoost,"{""learning_rate"": 0.1, ""depth"": 6}",5.907590655510056,1.8833924760072178,"[8.5709, 4.55, 4.6018]",157,temel
