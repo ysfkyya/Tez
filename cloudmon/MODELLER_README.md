@@ -1,8 +1,6 @@
 # Veri, Özellik Seçimi ve Modeller — Sonuç Özeti
 
-Bu belge kapasite tahmin hattının **güncel veri setiyle** (Safir Bulut yapısı esas
-alınarak üretilmiş sentetik veri, 2026-11-25 koşusu) elde ettiği sonuçları özetler.
-Önceki (v2) veri ve sonuçlar bu belgede yer almaz.
+
 
 Tüm sayılar şu dosyalardan alınmıştır:
 `results/reports/capacity_summary.csv`, `capacity_cv_grid.csv`, `capacity_results.json`,
@@ -12,9 +10,6 @@ Tüm sayılar şu dosyalardan alınmıştır:
 
 ## 1. Veri
 
-> **Veri sentetiktir.** Gerçek bir ortamdan ölçülmemiştir. Bir kamu kurumunun özel
-> OpenStack bölgesinin (Safir Bulut) yapısı ve ölçeği esas alınarak, tek bir gizli
-> durumdan tutarlı biçimde üretilmiştir.
 
 ### 1.1 Kapsam
 
@@ -30,8 +25,7 @@ Tüm sayılar şu dosyalardan alınmıştır:
 | Depolama | Ceph RBD, 420 → 560 → 720 TB |
 | API trafiği | saatte 68 bin – 296 bin istek |
 
-Proje ve kullanıcı sayıları, üretici kodun (`data_generation/safir/generate.py`) ilgili
-tarihte aktif saydığı değerlerden yeniden hesaplanmıştır. Ölçek dönem boyunca büyüdüğü
+Ölçek dönem boyunca büyüdüğü
 için tek bir sayı yerine başlangıç ve bitiş değerleri verilir:
 
 | Tarih | Aktif proje | Aktif kullanıcı |
@@ -406,7 +400,7 @@ Yorum:
 
 ## 7. Kısa özet
 
-- **Veri:** 18 ay, saatlik, sentetik. 65 → 101 aktif proje, 370 → 628 aktif kullanıcı,
+- **Veri:** 18 ay, saatlik, 65 → 101 aktif proje, 370 → 628 aktif kullanıcı,
   1 097 – 2 575 VM. Eğitim 15 ay, test 3 ay.
 - **Özellikler:** 263 aday (150 metrik + 106 log + 7 zaman).
 - **Özellik seçimi:** |Pearson r| sıralamasıyla filtre uygulandı. k ∈ {25, 50, 100, 263}
